@@ -20,7 +20,7 @@ Note:
 
 Work in Progress
 * #2
-* [Draft Charter]
+* [[CMOs WG Draft Proposed Charter]]
 
 
 
