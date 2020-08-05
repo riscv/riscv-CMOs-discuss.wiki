@@ -1,59 +1,72 @@
-
-
 [[Examples of other Working Group charters]]
+- CMO group charter modelled on ...
+* [[Example: Config WG charter]]
 
-> From: Tim Newsome <tim@sifive.com>
->
-> Sent: Monday, July 27, 2020 12:09PM
->
-> To: Tech-Config <tech-config@lists.riscv.org>
->
-> Subject: Re: [RISC-V] [tech-config] updated charter
->
->  
-> On 7/27/2020 12:09 PM, Tim Newsome wrote:
->
-> The proposal is in the pull request on github. 
+# CMO Task Group Charter
 
-> https://github.com/riscv/configuration-structure/pull/5
+Acronym: CMOs = Cache Management Operations
 
-> (You can see the actual text by clicking the "Files changed" link.)
->
-> If anybody disagrees with that language, please comment on github or
-> start an e-mail discussion with your proposed change and
-> reasoning. Until you see your new text appear in that pull request,
-> it will not be voted on at the next meeting, so speak up repeatedly
-> if you have to. All I've seen so far is people here and there
-> mentioning that maybe something would be nice or is also
-> relevant. If I missed something, please repeat it.
->
-> Tim
+The CMO Task Group will:
+* define instructions (and CSRs if necessary) performing cache management operations
 
-# Task Group Charter
 
-The Configuration Structure Task Group will:
-* Specify syntax and semantics for a static data structure that can accommodate
-  all implementation parameters of RISC-V standards: the configuration
-  structure. There will be two configuration structure formats: a
-  machine-readable format intended to be embedded in hardware, and a
-  human-readable format intended for people to work with directly.
-* Specify how M-mode software can discover and access any present
-  machine-readable configuration structures.
-* Provide a tool that can translate between the machine-readable and
-  human-readable formats.
+Requirements include:
+* CMO instructions may be executed by user mode (if system software permits)
+  * however, system software must have the ability to prevent less privileged software from executing CMO instructions
+Therefore, it is proposed that the CMO working group will be a subgroup reporting to the RISC-V Privileged Architecture task group.
 
-Implementation parameters are details that a RISC-V specification explicitly
-leaves up to an implementation. This includes hart-specific details like the
-kinds of hardware triggers supported, as well as details that are outside
-harts such as the supported abstract debug commands.
 
-The configuration structure should:
-* be flexible enough that future task groups won’t feel the need to
-  create another structure used to describe implementation parameters.
-* be easy to translate into other data structures.
+Use cases for CMO instructions include:
+* security
+   * e.g. flushing microarchitecture state to mitigate timing channel security vulnerabilities such as Spectre
+      * hence "CMOs" will be extended to cover branch predictors, prefetchers, and other microarchitecture state that affects performance
+* software managed cache coherence when hardware cache coherence is not available or incomplete
+   * e.g. incoherent I/O DMAs
+   * e.g. multiprocessor systems where cache coherence is not available between all nodes
+   * e.g. interaction with external hardware accelerators that may not implement hardware cache coherence
+* performance tuning
+   * e.g. evicting data no longer needed between program phases, to avoid thrashing data that is needed across program phases
+   * *possibly* cache prefetch instructions and/or cache usage pattern hints
+* power management
+   * e.g. flushing caches to battery backed-up DRAM, or NVRAM
+* persistence for reliability
+   * e.g. flushing caches to RAID NVRAM and/or remote state
+   * e.g. cache flushes for checkpointing of long-running applications in HPC systems
+* debugging
+   * e.g. external hardware debuggers may need to write instructions or memory in systems lacking cache coherence
 
-The configuration structure is intended to be used:
-* to describe RISC-V hardware profiles
-* by firmware and BIOSes during the boot process
-* by debuggers
-* by a tool chain to build software tailored to a configuration profile
+CMOs cut cross many domains, ranging from simple microcontroller systems with no hardware cache coherency, 
+through cache coherent application and server processors, through HPC systems.
+The CMO working group will coordinate with the task groups and working groups and standing committees for these areas of overlap.
+
+The goal of any CMO ISA extension proposals will be to permit portable software in all or most of the above use cases.
+The CMO task group will only define a set of CMO instructions that can reasonably be expected to be portable.
+If not applicable to an implementation such CMO instructions will do nothing. (e.g. flushing dirty data in a system that does not have writeback caches).
+
+It is expected that implementations may have cache microarchitecture and hence cache flushes that will not be part of the standard CMO instruction set.
+However, there will be worst-case maximally conservative CMO instructions that can flush all caches including such implementation specific caches.
+Implementations are expected to have less conservative more precise cache flushes that are not part of the standard CMO instruction set.
+
+
+The CMO working group will not:
+* define the instruction/data coherence instructions necessary for on-the-fly code generation, e.g. in the J extension
+   * however, the CMO working group  will coordinate with the working groups defining instruction/data coherence
+   * certain CMO instructions will probably overlap, e.g. flushing the instruction caches
+* the CMO working group will NOT address TLB shootdown or ASID coherency
+* the CMO working group will NOT define config/discovery mechanisms to allow software (system or user) to determine the cache microarchitecture
+* the CMO working group will NOT define cache protocols
+   * e.g. CMOs will assume that caches can contain clean and/or dirty data, but no more states than that
+* the CMO working group will *probably NOT* define cache modes such as no-fill, which may be required to perform reliable hardware reset
+
+Requirement: CMO instructions *must* work with the most common cache microarchitectures, including
+* strictly inclusive and exclusive
+* non-strictly inclusive and exclusive hierarchies
+  * 
+
+Requirement: implementations of varying levels of sophistication
+* it *must* be possible to implement  CMO instructions a cache line at a time
+* it must be possible (and reasonably good performance) to implement CMO instructions by trapping to M mode
+* desirable: bulk flush, e.g. invalidating clean data without writing back
+* desirable: implementations using hardware state machines
+
+It is expected that the CPU will not necessarily know in advance all of the caches in a system. Requirement: it must be reasonable to interface CPU CMO instructions to control external caches (e.g. so that portable software can reliably do things like mitigate cache timing channels for security). example of such an interface: Trapping the CMO instructions to M mode and emulating them via system specific mechanisms to flush external caches.
