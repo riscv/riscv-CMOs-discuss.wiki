@@ -1,6 +1,6 @@
 # riscv-CMOs wiki
 
-## [Administrivia]]
+## [[Administrivia]]
 
 Network locations - GitHub repo, wiki, mailing lists, etc.
 
