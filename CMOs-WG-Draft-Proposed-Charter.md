@@ -10,7 +10,7 @@ The CMO Task Group will:
 * define instructions (and CSRs if necessary) performing cache management operations
 
 
-Requirements include:
+Requirement:
 * CMO instructions may be executed by user mode (if system software permits)
   * however, system software must have the ability to prevent less privileged software from executing CMO instructions
 
