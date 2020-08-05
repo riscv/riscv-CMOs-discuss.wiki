@@ -13,7 +13,7 @@ and more.
 CMOs cut across several problem domains. It is desirable to have a consistent approach, rather than different idiosyncratic instructions for different problem domains.
 RISC-V therefore needs a CMO working group that will coordinate with any working groups in those overlapping domains.
 
-# Administrivia
+### Administrivia
 
 2020/8/5: Email proposing this will soon be sent to the RISC-V Technical Steering Committee 
 and other mailing lists, seeking approval of the formation of such a CMO working group.
