@@ -18,3 +18,7 @@ Network locations - GitHub repo, wiki, mailing lists, etc.
 ## Other
 
 * [[CMOs cut across many fields]]
+* [[Mailing lists interested in CMOs]]
+* [[Use Cases for CMOs and Prefetches]]
+   * See above, in particular [[Mailing lists interested in CMOs]]
+   * TBD: formalize CMO use cases  for use in tracking progress,  ensuring coverage, and restricting scope
