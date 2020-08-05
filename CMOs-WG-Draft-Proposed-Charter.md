@@ -13,7 +13,7 @@ Examples of other Working Group charters
 >
 > The proposal is in the pull request on github. 
 
-> https://github.com/riscv/configuration-structure/pull/5 
+> https://github.com/riscv/configuration-structure/pull/5
 
 > (You can see the actual text by clicking the "Files changed" link.)
 >
