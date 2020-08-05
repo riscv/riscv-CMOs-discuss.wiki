@@ -7,6 +7,12 @@ Cache Management Operations (CMOs) for RISC-V
 
 TBD: working group
 
+TBD: riscv group, including mailing list
+* should eventually have the typical riscv.org setup,
+  probably https://lists.riscv.org/g/tech-CMOs
+  but not set up yet
+
+GitHub locations
 * https://github.com/riscv/riscv-CMOs
 * https://github.com/riscv/riscv-CMOs/wiki
 * TBD: links that work when checked out locally as well as on GitHub
@@ -19,7 +25,7 @@ Note:
 
 
 Work in Progress
-* #2
+* https://github.com/riscv/riscv-CMOs/issues/2  
 * [[CMOs WG Draft Proposed Charter]]
 
 
