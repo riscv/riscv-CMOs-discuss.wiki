@@ -18,7 +18,10 @@ RISC-V therefore needs a CMO working group that will coordinate with any working
 2020/8/5: Email proposing this will soon be sent to the RISC-V Technical Steering Committee 
 and other mailing lists, seeking approval of the formation of such a CMO working group.
 
-Assuming the CMO WG is approved:
+Here linked is a wiki version of the WG proposal [[RISC V needs CMOs, and hence a CMO Working Group]].
+Also a [[CMOs WG Draft Proposed Charter]] - although probably too long.
+
+**Assuming the CMO WG is approved:**
 
 Please indicate if you are interested by replying to this email (to me, Andy Glew).
 To faciliate scheduling of meetings, please indicate timezone.
