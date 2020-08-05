@@ -13,6 +13,7 @@ The CMO Task Group will:
 Requirements include:
 * CMO instructions may be executed by user mode (if system software permits)
   * however, system software must have the ability to prevent less privileged software from executing CMO instructions
+
 Therefore, it is proposed that the CMO working group will be a subgroup reporting to the RISC-V Privileged Architecture task group.
 
 
@@ -69,4 +70,4 @@ Requirement: implementations of varying levels of sophistication
 * desirable: bulk flush, e.g. invalidating clean data without writing back
 * desirable: implementations using hardware state machines
 
-It is expected that the CPU will not necessarily know in advance all of the caches in a system. Requirement: it must be reasonable to interface CPU CMO instructions to control external caches (e.g. so that portable software can reliably do things like mitigate cache timing channels for security). example of such an interface: Trapping the CMO instructions to M mode and emulating them via system specific mechanisms to flush external caches.
+It is expected that the CPU will not necessarily know in advance all of the caches in a system. Requirement: it must be reasonable to interface CPU CMO instructions to control external caches (e.g. so that portable software can reliably do things like mitigate cache timing channels for security). Example of such an interface: Trapping the CMO instructions to M mode and emulating them via system specific mechanisms to flush external caches.
