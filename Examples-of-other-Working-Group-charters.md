@@ -1,1 +1,1 @@
-[[Example - Config WG charter]]
+[[Example: Config WG charter]]
