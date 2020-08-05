@@ -25,8 +25,11 @@ Note:
 
 
 Work in Progress
-* https://github.com/riscv/riscv-CMOs/issues/2  
 * [[CMOs WG Draft Proposed Charter]]
+* [[Draft CMO proposals]]
+   * I (Glew) created a draft CMO proposal in my personal GitHub https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal
+   * TBD: migrate that to riscv.org wiki 
+   * See issue https://github.com/riscv/riscv-CMOs/issues/2  
 
 
 
