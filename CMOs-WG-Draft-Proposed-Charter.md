@@ -2,6 +2,12 @@
 - CMO group charter modelled on ...
 * [[Example: Config WG charter]]
 
+
+The following proposed charter is probably too long for the Technical steering committee.
+
+Some, but probably not all, of these details, explanations, and requirements about what is and is not in scope for the CMO working group may be worked out once the CMO working group has started.
+
+
 # CMO Task Group Charter
 
 Acronym: CMOs = Cache Management Operations
