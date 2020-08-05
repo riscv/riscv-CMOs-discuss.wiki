@@ -11,8 +11,10 @@ Examples of other Working Group charters
 >  
 > On 7/27/2020 12:09 PM, Tim Newsome wrote:
 >
-> The proposal is in the pull request on
-> github. https://github.com/riscv/configuration-structure/pull/5 
+> The proposal is in the pull request on github. 
+
+> https://github.com/riscv/configuration-structure/pull/5 
+
 > (You can see the actual text by clicking the "Files changed" link.)
 >
 > If anybody disagrees with that language, please comment on github or
