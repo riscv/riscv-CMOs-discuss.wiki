@@ -25,7 +25,7 @@ Note:
 
 
 Work in Progress
-* [[CMO WG needed]]
+* [[RISC-V needs CMOs, and hence a CMO Working Group!]]
 * [[CMOs WG Draft Proposed Charter]]
 * [[Draft CMO proposals]]
    * I (Glew) created a draft CMO proposal in my personal GitHub https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal
