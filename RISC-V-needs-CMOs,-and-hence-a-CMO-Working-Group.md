@@ -1,6 +1,6 @@
-All or nearly all successful computer instruction sets have Cache Management Operations (CMOs).
+All successful computer instruction sets have Cache Management Operations (CMOs).
 
-Several RISC-V systems have already defined implementation and specific CMO instructions.
+Several RISC-V systems have already defined implementation specific CMO instructions.
 It is desirable to have standard CMO instructions to facilitate portable software.
 
 CMOs do things like flushing dirty data and invalidating clean data for use cases that include 
