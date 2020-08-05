@@ -15,6 +15,7 @@ Note:
 * wiki more than repo: 
   * at the moment / at start, much of this wil be in the wiki rather than the repo
   * since much of my (Glew's) initial proposal was arranged in such a wiki-centric manner, with the repo mainly for build tools
+  * see https://github.com/AndyGlew/Test-GitHub-stuff/wiki/Q%3A-why-am-I-trying-to-do-non-wiki-stuff-in-the-GitHub-wiki%3F
 
 
 Work in Progress
