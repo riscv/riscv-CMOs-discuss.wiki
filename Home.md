@@ -1,16 +1,11 @@
 # riscv-CMOs wiki
 
-## [[Administrivia]]
+## You are probably looking for
 
-Network locations - GitHub repo, wiki, mailing lists, etc.
+[[generated-HTML-and-PDF-for-CMOs-proposal]] (local)
+* on web: https://github.com/riscv/riscv-CMOs/wiki/generated-HTML-and-PDF-for-CMOs-proposal
 
-See [[TOC - Table of Contents]]
-  * almost certainly out of date
-  * TBD: [[automate generation and update of wiki TOC]] as wiki evolves
 
-## Wiki Administrivia
-* [[hack-relative-URLs-in-github-project-wiki-repo]]
-* [[Sharing Drawings and Diagrams]]
 
 
 ## Work in Progress (WIP)
@@ -35,6 +30,19 @@ WIP: Jan-Aug 2020: [[CMOs (Cache Management Operations)]]
 * [[Use Cases for CMOs and Prefetches]]
    * See above, in particular [[Mailing lists interested in CMOs]]
    * TBD: formalize CMO use cases  for use in tracking progress,  ensuring coverage, and restricting scope
+
+
+## [[Administrivia]]
+
+Network locations - GitHub repo, wiki, mailing lists, etc.
+
+See [[TOC - Table of Contents]]
+  * almost certainly out of date
+  * TBD: [[automate generation and update of wiki TOC]] as wiki evolves
+
+## Wiki Administrivia
+* [[hack-relative-URLs-in-github-project-wiki-repo]]
+* [[Sharing Drawings and Diagrams]]
 
 
 
