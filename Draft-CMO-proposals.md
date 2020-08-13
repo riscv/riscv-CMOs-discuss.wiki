@@ -1,8 +1,11 @@
 * [[Draft CMO proposals]]
    * I (Glew) created a draft CMO proposal
-     * originally in my personal GitHub https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal
-     * eventually https://github.com/riscv/riscv-CMOs/wiki/Ri5-CMOs-proposal
-     * TBD: remove reference
+     * old: originally in my personal GitHub https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal
+         * TBD: remove reference
+     * new: https://github.com/riscv/riscv-CMOs/wiki/Ri5-CMOs-proposal
+         * [[generated-HTML-and-PDF-for-CMOs-proposal]] (local)
+         * on web: https://github.com/riscv/riscv-CMOs/wiki/generated-HTML-and-PDF-for-CMOs-proposal
+
    * See issue https://github.com/riscv/riscv-CMOs/issues/2
      * update issue with migration status
 
