@@ -48,8 +48,13 @@ with additions such as allowing blanks to separate fields,
 and allowing fields to be specified out of order  by specifying bit positions such as
 `rd=5..9`
 
+AW: https://github.com/riscv/riscv-opcodes is where the current instruction encoding metadata lives.
+See comment at the top of https://github.com/riscv/riscv-opcodes/blob/master/opcodes-rvv
+for description of notation.
+
+
 TBD: unify these notations.
 
 TBD: generate pretty human readable tables ("opcode maps") from these notations.
 
-(The RISC-V toolchain already generates ugly human readable tables.)
+(The RISC-V toolchain already generates "tables" which are essentially lists of encodings.  By "pretty" I mean the sort of table that looks like a hierarchy of Karnaugh maps, as is traditional.  Other tools also generate nice diagrams of per-instruction encodings and fields.)
