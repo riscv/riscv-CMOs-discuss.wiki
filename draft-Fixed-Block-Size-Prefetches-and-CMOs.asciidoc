@@ -7,14 +7,14 @@
 Proposed name: PREFETCH.64B.R
 
 * encoding: ORI with RD=R0, i.e. M[rs1+offset12]
-  ** imm12.rs1:5.110.rd=00000.0010011
+  ** `imm12.rs1:5.110.rd=00000.0010011`
 * affects cache line containing virtual address M[rs1+offset12]
 * see *_Mnemonics and Names_* for a discussion of proposed mnemonics and names
 
 Proposed name: PREFETCH.64B.W [^mnemonics]
 
 * encoding: ANDI with RD=R0, i.e. M[rs1+offset12]
-  ** imm12.rs1:5.110.rd=00000.0110011
+  ** `imm12.rs1:5.110.rd=00000.0110011`
 * affects cache line containing virtual address M[rs1+offset12]
 * see *_Mnemonics and Names_* for a discussion of proposed mnemonics and names
 

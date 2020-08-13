@@ -4,9 +4,9 @@
 
 Briefly:
 
-PREFETCH.64B.R: imm12.rs1:5.110.rd=00000.0010011, e.g. ORI with RD=x0
+`PREFETCH.64B.R: imm12.rs1:5.110.rd=00000.0010011`, e.g. ORI with RD=x0
 
-PREFETCH.64B.WL imm12.rs1:5.110.rd=00000.0110011, i.e. ANDI with RD=x0
+`PREFETCH.64B.WL imm12.rs1:5.110.rd=00000.0110011`, i.e. ANDI with RD=x0
 
 See section
 <<Fixed size block prefetches>> for discussion.

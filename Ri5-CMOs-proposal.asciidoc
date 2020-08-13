@@ -234,4 +234,8 @@ include::draft-CMO-issues.asciidoc[]
 
 include::======================================TOC-spacer.asciidoc[]
 
+include::terminology+notation.asciidoc[]
+
+include::======================================TOC-spacer.asciidoc[]
+
 include::techpubs-info.asciidoc[]
