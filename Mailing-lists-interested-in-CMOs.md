@@ -65,11 +65,16 @@ Enough that if I haven't indicated a reason why the group is interested in CMOs,
         * only a few CMO instructions, say 2-4
 	*  each having a CSR  that indicates what  caches that CMO should flush
 	*  software uses config/discover,  probably a system call,  to populate the CMO CSRs  that it wants to use
-  *  however,  I have been overruled...
+  *  However, this approach has been rejected
+     * adds CSRs to process context switch state (for processes using non-standard CMOs)
+     * couples SW using CMOs to OS => less portable
   *  nevertheless, the sort of programmer wants to use CMOs and prefetches in any highly tuned way will of  necessity need to know how to discover the cache hierarchy
      *  ideally without running lmbench
   *  furthermore, certain cache hierarchies  cannot make guarantees of correctness without features that are not currently within the CMO proposal scope
      *  ideally software should have a way of determining this
+  * BOTTOM LINE:
+     * we don't want the CMOs to *depend* on config/discovery
+     * but we expect CMOs and config/discovery to interact closely
 
 
 
