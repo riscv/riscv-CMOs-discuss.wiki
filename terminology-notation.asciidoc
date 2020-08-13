@@ -27,6 +27,8 @@ RV::standard  shorthand for RISC-V (?).
 
 === Encoding Bitstring Notation
 
+See https://github.com/AndyGlew/comp-arch.net/wiki/Instruction-Encoding-Notation
+
 This document uses notation such as this below for  instruction encoding bit strings:
 
 PREFETCH.64B.R: `imm12.rs1:5.110.rd=00000.0010011`, e.g. ORI with RD=x0
