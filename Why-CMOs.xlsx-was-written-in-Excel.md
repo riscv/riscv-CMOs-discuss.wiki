@@ -1,4 +1,4 @@
-CMOs.xlsx, in GitHub repo at https://github.com/AndyGlew/Ri5-stuff/blob/master/CMOs.xlsx
+CMOs.xlsx, in GitHub repo at https://github.com/riscv/riscv-CMOs/blob/master/CMOs.xlsx
 is a "list" of CMOs. Not exactly a list, more like a table from which the actual list can be generated.
 
 I am in bit embarrassed that I wrote this in Excel, since I prefer to use open tools, easily parseable by scripts etc.
@@ -15,4 +15,3 @@ TBD: can OpenOffice provide this feature? I have not yet tried.
 Similarly, I rely on the ability to collapse groups of rows and/or columns.
 
 I would actually like to use pivot charts for this, but Excel pivot charts are insufficiently powerful.
-

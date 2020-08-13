@@ -42,9 +42,40 @@ More techpubs information, including history thrashing as to how and where to bu
 link:techpub[] / link:file:techpubs.asciidoc[]
 (TBD: fix so that works both checked out as file: links and on GitHub wiki).
 
+==== Locations
+
 You may be reading this in any of several different places:
 
-* On GitHub
+===== On GitHub - Official
+
+** This document's source files (mostly asciidoc) on its Github repository wiki:
+
+ *** https://github.com/riscv/riscv-CMOs/wiki
+ *** top of document: https://github.com/riscv/riscv-CMOs/wiki/{docname}
+   **** this is a .asciidoc file, rendered by GitHub's wiki
+   **** asciidoc includes link to other parts of the document
+   **** the wiki contains other pages, not part of the document, some of which provide more background
+
+** Generated HTML and PDF files on GitHub:
+
+   *** https://github.com/riscv/riscv-CMOs/
+     **** HTML: https://github.com/riscv/riscv-CMOs/blob/master/Ri5-CMOs-proposal.html
+         ***** displays raw, does not render
+     **** PDF: https://github.com/riscv/riscv-CMOs/blob/master/Ri5-CMOs-proposal.pdf
+        ***** displays - in GitHub's ugly way
+   *** https://github.com/riscv/riscv-CMOs/wiki
+     **** PDF: https://github.com/riscv/riscv-CMOs/wiki/Ri5-CMOs-proposal.pdf
+        ***** downloads, does not display
+     **** HTML: https://github.com/riscv/riscv-CMOs/wiki/Ri5-CMOs-proposal.html
+        ***** displays raw, does not render
+
+
+
+===== On GitHub - Original
+
+TBD: remove these references when official locations fully verified
+
+Originally written in author's personal GitHub repo+wiki:
 
 ** This document's source files (mostly asciidoc) on its Github repository wiki:
 
@@ -66,6 +97,8 @@ You may be reading this in any of several different places:
         ***** downloads, does not display
      **** HTML: https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal.html
         ***** displays raw, does not render
+
+===== Local Workspace/clone
 
 * On your local system, where you may have cloned the GitHub parent and wiki repositories, and where you may have built the document:
 

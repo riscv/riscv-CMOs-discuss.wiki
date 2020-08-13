@@ -1,6 +1,8 @@
 == TechPubs Thrashing
 === Wiki --> AsciiDoc
-This proposal was developed on a wiki, https://github.com/AndyGlew/Ri5-stuff/wiki/CMOs-proposal,
+This proposal was developed on a wiki,
+originally https://github.com/AndyGlew/Ri5-stuff/wiki/CMOs-proposal,
+later https://github.com/riscv/riscv-CMOs/wiki/CMOs-proposal,
 as a set of interlinked pages,
 and is in the process of being converted to more compact AsciiDoc proposl
 
@@ -35,7 +37,7 @@ Why?
 * Git does not ad-hoc subrepo checkouts
   *  although I expect some idiot is going to tell me that sparse checkouts are good enough. They are not.
 
-Then moved back to origimnal repo/wiki
+Then moved back to original repo/wiki
 * the wiki is a submodule of the repo
 * wiki https://github.com/AndyGlew/Ri5-stuff/wiki/CMOs-proposal
 * repo https://github.com/AndyGlew/Ri5-stuff

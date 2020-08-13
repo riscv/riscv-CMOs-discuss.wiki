@@ -1,6 +1,6 @@
 #
 
-The spreadsheet [CMOs.xlsx](https://github.com/AndyGlew/Ri5-stuff/commits/master/CMOs.xlsx)
+The spreadsheet [CMOs.xlsx](https://github.com/riscv/riscv-CMOs/commits/master/CMOs.xlsx)
 is a list of some of the desired CMO operation. It is by no means a complete list.
 
 The version uploaded as of 2020-04-30_08.04.31 (TBD: provide link to GitHub version) counts these.
@@ -92,7 +92,8 @@ B+xZ+xL+xLRU gets us to 9 encodings => highly likely that we will need more than
 
 # Excel spreadsheet "CMOS.xlsx"
 Thursday, April 9, 2020-04-09:
-   * in GitHub repo at https://github.com/AndyGlew/Ri5-stuff/blob/master/CMOs.xlsx
+   * originally (2020-04-09) in personal in GitHub repo at https://github.com/AndyGlew/Ri5-stuff/blob/master/CMOs.xlsx
+   * now (2020-08-12) in official location https://github.com/riscv/riscv-CMOs/blob/master/CMOs.xlsx
    * (probably has more recent copies elsewhere, e.g. personal machine or cloud Drive)
 is a "list" of CMOs. Not exactly a list, more like a table from which the actual list can be generated.
 Many rows  of the table can be expanded into several different CMO operations
