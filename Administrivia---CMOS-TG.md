@@ -3,7 +3,8 @@ Sept 2020: [[Administrivia - CMOS TG]]
   * archives at https://lists.riscv.org/g/tech-cmo/topics
 * first meetings scheduled 
   * see RISC-V TG calendar https://sites.google.com/a/riscv.org/risc-v-staff/home/tech-groups-cal
-    * no, there is no way you can get a filtered view 
+    * no, there is no way you can get a filtered view just for the groups you are a member of
+      * not in this new Google based calendar system - unlike the older RISC-V calendar system
   * regular recurring meetings: starting Monday Sept 28, 2020, 9am US Pacific time, every 2nd Monday therafter
     * [Email announcing Regular meetings, Mon 9am (US Pacific), starting 9/28](https://lists.riscv.org/g/tech-cmo/topics?p=recentpostdate/sticky,,,100,1,0,76916100#thread76916100)
   * first meeting, earlier, out-of-cycle: 
