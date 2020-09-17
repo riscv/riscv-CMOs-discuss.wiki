@@ -10,7 +10,10 @@
 
 ## Work in Progress (WIP)
 
-[[Administrivia - CMOS TG]]
+Sept 2020: [[Administrivia - CMOS TG]]
+* mailing list running - lots of traffic
+* first meetings scheduled (see page)
+* testing to see how/if notifications of repo and wiki posts get sent to list (and if that will be too annoying)
 
 Jan-Aug 2020: [[CMOs (Cache Management Operations)]]
 
