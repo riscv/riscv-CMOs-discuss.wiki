@@ -10,7 +10,9 @@
 
 ## Work in Progress (WIP)
 
-WIP: Jan-Aug 2020: [[CMOs (Cache Management Operations)]]
+[[Administrivia - CMOS TG]]
+
+Jan-Aug 2020: [[CMOs (Cache Management Operations)]]
 
 * [[RISC-V needs CMOs, and hence a CMO Working Group]]
 * [[CMOs WG Draft Proposed Charter]]
@@ -30,6 +32,8 @@ WIP: Jan-Aug 2020: [[CMOs (Cache Management Operations)]]
 * [[Use Cases for CMOs and Prefetches]]
    * See above, in particular [[Mailing lists interested in CMOs]]
    * TBD: formalize CMO use cases  for use in tracking progress,  ensuring coverage, and restricting scope
+
+
 
 
 ## [[Administrivia]]
