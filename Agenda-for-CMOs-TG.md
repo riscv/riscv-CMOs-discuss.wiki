@@ -21,7 +21,7 @@ Indeed, the first agenda items will undoubtedly be items from the issues databas
 
 
 
-FIFTH QUESTION (?): How do CMOs relate to the memory ordering model?
+[#13] FIFTH QUESTION (?): How do CMOs relate to the memory ordering model?
 #13 opened 20 days ago by dkruckemyer-ventana
 
 FOURTH QUESTION: How do we specify which parts of the memory/cache hierarchy are affected by CMOs ?
