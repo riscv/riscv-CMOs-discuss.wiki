@@ -18,46 +18,10 @@ Indeed, the first agenda items will undoubtedly be items from the issues databas
 
 # Agenda Items (e.g. Issues)
 
+See the other wiki.
 
+Although I hate to use more than one wiki, the other wiki has features that make it much easier to use for this purpose:
 
+specifically, you can cut and paste HTML text to oit, and links survive.
 
-[#13] FIFTH QUESTION (?): How do CMOs relate to the memory ordering model?
-#13 opened 20 days ago by dkruckemyer-ventana
-
-FOURTH QUESTION: How do we specify which parts of the memory/cache hierarchy are affected by CMOs ?
-#12 opened 20 days ago by AndyGlew
- 3
-
-THIRD QUESTION: what CMO types should actually be supported?
-#11 opened 20 days ago by AndyGlew
- 1
-
-SECOND QUESTION: cache index CMOs, e.g. (set,way) vs "microarchitecture index range"
-#10 opened 20 days ago by AndyGlew
- 3
-
-FIRST BIG QUESTION: Address Range vs per-Cache-Line CMO instructions
-#9 opened 20 days ago by AndyGlew
- 10
-
-Don't assume cache line sizes are fixed during program execution
-#8 opened 21 days ago by brucehoult
- 5
-
-Invalidate Clean // do nothing to Dirty ??
-#7 opened 26 days ago by AndyGlew
- 3
-
-Consider renaming FLUSH to EVICT
-#6 opened on Aug 13 by jhauser-us
- 22
-
-DCBA
-#5 opened on Aug 5 by AndyGlew
- 2
-
-Define possible loop friendly code prefetch instructions (not currently recommended for POR, but FTR)
-#4 opened on Aug 5 by AndyGlew
- 1
-
-Automate building HTML and PDF for draft proposal
+TBD"
