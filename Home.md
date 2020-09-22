@@ -4,47 +4,51 @@ This is the wiki for the RISC-V CMOs (Cache Management Operations) Technical Gro
 
 # [[RISC-V CMO proposal]]
 
+See [separate page](RISC-V CMO proposal) for links to the generated PDF and HTML for "releases",
+as well as info on how to access.  
 
-## You are probably looking for
-
-[[generated-HTML-and-PDF-for-CMOs-proposal]] (local)
-* on web: https://github.com/riscv/riscv-CMOs/wiki/generated-HTML-and-PDF-for-CMOs-proposal
-
-
-
-
-## Work in Progress (WIP)
-
-Sept 2020: [[Administrivia - CMOS TG]]
-* mailing list running - lots of traffic
-* first meetings scheduled (see page)
-* testing to see how/if notifications of repo and wiki posts get sent to list (and if that will be too annoying)
-
-Jan-Aug 2020: [[CMOs (Cache Management Operations)]]
-
-* [[RISC-V needs CMOs, and hence a CMO Working Group]]
-* [[CMOs WG Draft Proposed Charter]]
-* [[Mailing lists interested in CMOs]]
-
-* [[Draft CMO proposals]]
-   * I (Glew) created a draft CMO proposal
-      *  originally in my personal GitHub https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal
-      *  eventually in official GitHub https://github.com/riscv/riscv-CMOs/wiki/Ri5-CMOs-proposal
-   * TBD: migrate that to riscv.org wiki
-   * See issue https://github.com/riscv/riscv-CMOs/issues/2
-* [[CMOs cut across many fields]]
-
-* [[Ri5-CMOs-proposal]]
-    * See [[generated HTML and PDF for CMOs proposal]]
-
-* [[Use Cases for CMOs and Prefetches]]
-   * See above, in particular [[Mailing lists interested in CMOs]]
-   * TBD: formalize CMO use cases  for use in tracking progress,  ensuring coverage, and restricting scope
-
-
-
+Note that as of Sept 2020, the proposal is actually generated from pages in this wiki.
 
 ## [[Administrivia]]
+
+### CMO TG 
+
+Chair: Andy Glew (SiFive)
+
+Vice-chair: David Kruckemyer (Ventana)
+
+GitHub riscv/riscv-CMOs [repo](https://github.com/riscv/riscv-CMOs) and [wiki](https://github.com/riscv/riscv-CMOs/wiki)
+* note: repo has wiki as a git submodule. C;one'ing using SSH works; cloning via HTTPS has problems, e.g. GitHub desktop client
+* As of Sept 2020, the GitHub repo - especially the wiki - is the true "home" of most of the CMO TG
+
+Traditional RISC-V TG "homepage": https://lists.riscv.org/g/tech-cmo
+* NOTE: inconsistent spelling: "CMOs" on GitHub, but "cmo" on lists.riscv.org
+* Although the wiki has most "home" info, including proposals andf agendae, lists.riscv.org is the hub for stuff like
+    * Mailing list: tech-cmo@lists.riscv.org
+       * subscription info
+       * email messages archive: https://lists.riscv.org/g/tech-cmo/topics
+       * yet another wiki
+* files: https://lists.riscv.org/g/tech-smo/files
+   * not used as of Sept 2020
+   * but may be used in future if we need access restricted to members 
+
+Calendar: 
+* CMO TG meetings are posted on https://sites.google.com/a/riscv.org/risc-v-staff/home/tech-groups-cal
+  * as are all RISC-V TG meetings - all on the same calendar
+* ical:  https://calendar.google.com/calendar/ical/c_sumcgd4h4k09ktuppmqjb27o1s%40group.calendar.google.com/public/basic.ics
+* Zoom links will be posted in the calendar item
+  * or possibly in a file in https://lists.riscv.org/g/tech-smo/files, linked to friom the calendar item
+  * but will NOT be sebt in email.
+
+Wikis: there are two (2) wikis available to the CMOs TG:
+1. GitHub wiki https://github.com/riscv/riscv-CMOs/wiki - the "main" wiki as of Sept 2020
+   * contains a draft CMO proposal
+   * clone as a submodule of the GitHub (code) repo https://github.com/riscv/riscv-CMOs
+2. https://lists.riscv.org/g/tech-cmo/wiki
+   * not used as of Sept 22, 2020
+   * big advantage over the GitHub wiki: allows copy-paste of bitmap images, e.g. diagrams - easier than up0loading image files
+
+Issue Tracking: on the GitHub wiki https://github.com/riscv/riscv-CMOs/issues
 
 Network locations - GitHub repo, wiki, mailing lists, etc.
 
