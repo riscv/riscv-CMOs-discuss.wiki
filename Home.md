@@ -6,7 +6,7 @@ This is the wiki for the RISC-V CMOs (Cache Management Operations) Technical Gro
 
 See [RISC-C Tech Groups Calendar](https://sites.google.com/a/riscv.org/risc-v-staff/home/tech-groups-cal), for info including Zoom links
 
-### [Agenda](Agenda for CMOs meetings)
+### [Agenda for CMOs TG]
 
 Overall agenda, across multiple meetings and emails.
 
