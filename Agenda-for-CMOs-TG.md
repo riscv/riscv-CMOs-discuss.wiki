@@ -24,4 +24,6 @@ Although I hate to use more than one wiki, the other wiki has features that make
 
 specifically, you can cut and paste HTML text to oit, and links survive.
 
-TBD"
+
+
+TBD: consider moving this to shared Google doc the way Krste Asanovic tracks the V-extension agenda
