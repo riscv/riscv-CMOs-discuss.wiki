@@ -6,7 +6,7 @@ This is the wiki for the RISC-V CMOs (Cache Management Operations) Technical Gro
 
 See [RISC-C Tech Groups Calendar](https://sites.google.com/a/riscv.org/risc-v-staff/home/tech-groups-cal), for info including Zoom links
 
-First CMO TG meeting: Wed Sept 23, 2020, 5pm (US west coast time). 
+### First CMO TG meeting: Wed Sept 23, 2020, 5pm (US west coast time). 
 * First Meeting - this will NOT be the regular time.
 * Organization / administrivia stuff
 * If time permits, start in-person technical discussions (as opposed to thiose already running on mailing list)
@@ -19,8 +19,8 @@ First CMO TG meeting: Wed Sept 23, 2020, 5pm (US west coast time).
           * not an exhaustivbe list
           * but a list of configuratuions we should definitely try to support
 
-Start of regular recurring meetings: Monday Sept 28, 2020, 9am (US west coast time) - and every 2nd Mondaty t
-*
+### Start of regular recurring meetings: Monday Sept 28, 2020, 9am (US west coast time) - and every 2nd Mondaty t
+* Continuing ...
 
 
 ## [[RISC-V CMO proposal]]
