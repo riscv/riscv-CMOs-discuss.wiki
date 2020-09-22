@@ -2,7 +2,7 @@
 
 This is the wiki for the RISC-V CMOs (Cache Management Operations) Technical Group.
 
-
+# [[RISC-V CMO proposal]]
 
 
 ## You are probably looking for
