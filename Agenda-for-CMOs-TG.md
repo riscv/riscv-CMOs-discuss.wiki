@@ -4,26 +4,19 @@ This is NOT supposed to be a [[List of interesting topics related to CMOs]].  Th
 
 This agenda is intended to reflect technical decisions and issues that must be settle in order to acheive consensus as to one or more RISC-V extensions for CMOs.
 
-# Cross Meetings
+# Location History of CMOs TG Agenda
 
-There will be more agenda iotems than can fit in any single meeting.  
-Subsets of this list will be extracted for targetted discussions in the meetimnfgs and on the mailing lists.
+Current home of agenda - see [CMOs TG agenda on Google Drive](https://docs.google.com/document/d/1--__AiQkusBoIGCLiXfod_yXCfjwQTmdWEnvCa3hbBw/edit#)
 
+Originally created in https://github.com/riscv/riscv-CMOs/wiki/Agenda-for-CMOs-TG
 
-# Agenda vs Issues
+Then moved to https://lists.riscv.org/g/tech-cmo/wiki/23454
+when I realized that the GitHub wiki did not allot out copy/paste of HTML text with links
 
-This agenda is alos cross-linked to the issues database: https://github.com/riscv/riscv-CMOs/issues
+And now moved to Google Docs https://docs.google.com/document/d/1--__AiQkusBoIGCLiXfod_yXCfjwQTmdWEnvCa3hbBw/edit#
 
-Indeed, the first agenda items will undoubtedly be items from the issues database.
+When I started worrying about continuous incremental backup.
 
-# Agenda Items (e.g. Issues)
+I then quickly learned  how much I hate the fact that Google Docs does not allow you to create links to pages that do not exist yet the way wiki does. This was almost enough to make me switch over to using Microsoft OneNote using OneDrive -  but the lack of nested sections within sections sent me back to Google Drive. 
 
-See the other wiki.
-
-Although I hate to use more than one wiki, the other wiki has features that make it much easier to use for this purpose:
-
-specifically, you can cut and paste HTML text to oit, and links survive.
-
-
-
-TBD: consider moving this to shared Google doc the way Krste Asanovic tracks the V-extension agenda
+There is no single satisfactory solution,  that matches all of my criteria.
