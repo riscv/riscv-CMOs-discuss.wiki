@@ -2,6 +2,8 @@
 
 This is the wiki for the RISC-V CMOs (Cache Management Operations) Technical Group.
 
+[[RISC-V standard disclaimer]]
+
 ## Upcoming
 
 See [RISC-C Tech Groups Calendar](https://sites.google.com/a/riscv.org/risc-v-staff/home/tech-groups-cal), for info including Zoom links
