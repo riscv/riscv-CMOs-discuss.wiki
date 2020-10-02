@@ -10,23 +10,6 @@ See [RISC-C Tech Groups Calendar](https://sites.google.com/a/riscv.org/risc-v-st
 
 ### [[Agenda for CMOs TG]]
 
-Overall agenda, across multiple meetings and emails.
-
-### First CMO TG meeting: Wed Sept 23, 2020, 5pm (US west coast time). 
-* First Meeting - this will NOT be the regular time.
-* Organization / administrivia stuff
-* If time permits, start in-person technical discussions (as opposed to thiose already running on mailing list)
-   * TBD: agenda
-   * Probably *NOT* the [Issue #9: FIRST BIG QUESTION: Address Range vs per-Cache-Line CMO instructions]( https://github.com/riscv/riscv-CMOs/issues/9), which is contentious
-   * I hope that we can get some smaller technical issues out of the way first.
-      * some of which are in the issues database: https://github.com/riscv/riscv-CMOs/issues
-      * Use cases - e.g. noncoherent I/O and MP; security; power management; persistence
-      * Example system cobnfiguratuions - #ccahe levels, etc
-          * not an exhaustivbe list
-          * but a list of configuratuions we should definitely try to support
-
-### Start of regular recurring meetings: Monday Sept 28, 2020, 9am (US west coast time) - and every 2nd Mondaty t
-* Continuing ...
 
 
 ## [[RISC-V CMO proposal]]
@@ -35,6 +18,13 @@ See [separate page](RISC-V CMO proposal) for links to the generated PDF and HTML
 as well as info on how to access.  
 
 Note that as of Sept 2020, the proposal is actually generated from pages in this wiki.
+
+## Arguments, Counter-Proposals, etc.
+
+Most of our discussion proceeds in email, but from time to time large screeds, PowerPoint slides, etc. are prepared.
+These may be upgraded to the actual repo or whatever other file storage is present and linked to from here
+
+* [[Arguments against address range CMO.AR]]
 
 ## [[Administrivia]]
 
