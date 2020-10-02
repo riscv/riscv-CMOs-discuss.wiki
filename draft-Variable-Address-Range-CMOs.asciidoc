@@ -295,3 +295,8 @@ may be "modulated" by privileged software.
 See section <<_privilege_for_cmos>>
 which applies to both address range CMO.VAR.<cmo_specifier> and microarchitecture entry range CMO.UR.<cmo_specifier>
 CMOs, as well as to *_Fixed Block Size CMOs_* and prefetches.
+
+=== [[Arguments against address range CMOs]]
+
+See [[Arguments against address range CMOs]]
+
