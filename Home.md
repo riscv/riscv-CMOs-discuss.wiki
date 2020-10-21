@@ -4,6 +4,13 @@ This is the wiki for the RISC-V CMOs (Cache Management Operations) Technical Gro
 
 [[RISC-V standard disclaimer]]
 
+## Migrate to Confluence wiki
+
+This GitHub wiki will hopefully soon be obsolete, migrated to RISC V's new official Confluence wiki, https://wiki.riscv.org/
+See [CMO TG page on wiki.riscv.org](https://wiki.riscv.org/display/TECH/CMO+%28Cache+Management+Operations%29+TG)
+
+NOTE: as of October 21, 2020, work not yet begun. Looking for tools to automate migration.
+
 ## Upcoming
 
 See [RISC-C Tech Groups Calendar](https://sites.google.com/a/riscv.org/risc-v-staff/home/tech-groups-cal), for info including Zoom links
