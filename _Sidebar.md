@@ -1,4 +1,4 @@
-| <em>[This wiki](./Home), [repo](..), [issues](../issues), [search](./search?q=XXX&type=wikis)</em> |
+| <em>[This wiki](./Home) [??](https://github.com/riscv/riscv-CMOs/search?q=type%3Aissue&type=wikis) [search](../search?q=type%3Aissue&type=wikis), [repo](..), [issues](../issues), [search](https://github.com/riscv/riscv-CMOs/search?q=type%3Aissue&type=wikis)</em> |
 |---|
 | [wiki](Home)           |
 | [TOC](TOC---Table-of-Contents) |
