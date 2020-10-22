@@ -1,5 +1,4 @@
 | <em>[This wiki](./Home), [repo](..), [issues](../issues) |
-|---|
 | <em>[Search](./search?q=XXX&type=wikis)</em> |
 |---|
 | [wiki](Home)           |
