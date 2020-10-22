@@ -11,6 +11,8 @@ See [CMO TG page on wiki.riscv.org](https://wiki.riscv.org/display/TECH/CMO+%28C
 
 NOTE: as of October 21, 2020, work not yet begun. Looking for tools to automate migration.
 
+## [[How to search this  wikiand repo]]
+
 ## Upcoming
 
 See [RISC-C Tech Groups Calendar](https://sites.google.com/a/riscv.org/risc-v-staff/home/tech-groups-cal), for info including Zoom links
