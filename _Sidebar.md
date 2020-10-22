@@ -7,5 +7,5 @@
 | <em><b>GH abs</b></em> |
 | [riscv](https://github.com/riscv/riscv-CMOs/wiki) [...](https://github.com/riscv/riscv-CMOs/wiki/Ri5-links)|
 |---|
-| <em><b>[This Sidebar](_Sidebar)</b></em> |
+| <em><b>[This Sidebar](_Sidebar/_edit)</b></em> |
 | <em><b>[Common Sidebar](https://github.com/AndyGlew/Ag-stuff/wiki/Ag-Common-Sidebar-and-Footer)</b></em> |
