@@ -1,7 +1,6 @@
 | <em>[This wiki](./Home), [search](../search?type=wikis) <br/>[repo](..), [issues](../issues)</em> |
 |---|
 | [TOC](TOC---Table-of-Contents) |
-| [repo](..) |
 | <em><b>GH abs</b></em> |
 |[[Wiki and Repo crosslink issues]]|
 | <em><b>[Edit this Sidebar](_Sidebar/_edit)</b></em> |
