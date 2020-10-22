@@ -1,5 +1,5 @@
 | <em>[This wiki](./Home), [search](../search?q=XXX&type=wikis), [repo](..), [issues](../issues)</em> |
-|---|         |
+|---|
 | [TOC](TOC---Table-of-Contents) |
 | [repo](..) |
 | <em><b>GH abs</b></em> |
