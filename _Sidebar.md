@@ -1,4 +1,4 @@
-| <em>[This wiki](./wiki)<br/>+ [repo](..) </br/>[repo?](https://github.com/riscv/riscv-CMOs/wiki/Wiki---Repo-links-%3F)</em> |
+| <em>[This wiki](./Home)<br/>+ [repo](..) </br/>[repo?](https://github.com/riscv/riscv-CMOs/wiki/Wiki---Repo-links-%3F)</em> |
 |---|
 | <em>[Search](https://github.com/riscv/riscv-CMOs/search?q=XXX&type=wikis)</em> |
 |---|| [wiki](Home)           |
