@@ -12,4 +12,4 @@ In fact, I was on the verge of giving up on the GitHub wiki, instead migrating t
 See [CMO TG page on wiki.riscv.org](https://wiki.riscv.org/display/TECH/CMO+%28Cache+Management+Operations%29+TG).
 
 I may still  migrate to Confluence, to get other good features like copy/paste of links and formatted text and images, and better access control.
- But at least now I figured out how to search this effing GitHub wiki.
+ But at least now I figured out how to search this GitHub wiki.
