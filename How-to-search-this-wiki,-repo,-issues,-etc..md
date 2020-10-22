@@ -1,6 +1,6 @@
 I was remarkably slow figuring out how to search this wiki.
 
-See [HOW-TO: search wiki on GitHub](https://d.docs.live.net/311e2d4493ae34c3/OneNote/RISC-V%20Publius%20Glew/HOW-TO.one#HOW-TO%20search%20wiki%20on%20GitHub&section-id={9FD63E37-17E4-4075-AEB2-593259BBE1C5}&page-id={AC5F362B-239A-416C-8405-D59AD13F1791}&end)
+See [HOW-TO: search wiki on GitHub](https://1drv.ms/u/s!AsM0rpNELR4xgQm9sCzSiwsl_KjJ?wd=target%28HOW-TO.one%7C9FD63E37-17E4-4075-AEB2-593259BBE1C5%2FHOW-TO%3A%20search%20wiki%20on%20GitHub%7CAC5F362B-239A-416C-8405-D59AD13F1791%2F%29)
 
 BRIEF: standard GitHub search using the search box in the upper left-hand corner works, but you  must remember to change the "view", to look at the wiki items returned. By default you will only be looking at the code items, and there may be none. WARNING: if you have a narrow window, you may not see the count of wiki items returned by the search.  if you miss the horizontal scrollbar ...
 
