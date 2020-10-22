@@ -4,7 +4,7 @@ See [HOW-TO: search wiki on GitHub](https://1drv.ms/u/s!AsM0rpNELR4xgQm9sCzSiwsl
 
 BRIEF: standard GitHub search using the search box in the upper left-hand corner works, but you  must remember to change the "view", to look at the wiki items returned. By default you will only be looking at the code items, and there may be none. WARNING: if you have a narrow window, you may not see the count of wiki items returned by the search.  if you miss the horizontal scrollbar ...
 
-The [search](../search?type=wikis) link here and in the sidebar is an attempt to make this friendlier, by setting the view returned by the link to be wikis,  but you will have to fill in the search term in the new page. 
+The [search](../search?q=ENTER-QUERY-HERE&type=wikis) link here and in the sidebar is an attempt to make this friendlier, by setting the view returned by the link to be wikis,  but you will have to fill in the search term in the new page. 
 
 ---
 
