@@ -128,9 +128,16 @@ In assembly code certain CMO specifiers will be hardlined, and others may be ind
 
 include::microarchitecture-range-loop.asciidoc[]
 
-== DETAILS
+'''
 
-=== Microarchitecture Entry Range - countdown
+== CMO.UR discussion, rationale
+ this is nonnormative text.
+
+TBD:  make into AsciiDoc "notes" -  RISC-V standard way to indicate rationale, and separate normative from nonnormative text.
+
+=== [[CBO.UX vs CMO.ALL vs CMO.UR]]
+
+=== CMO.UR Microarchitecture Entry Range - countdown
 
 When used in a loop such as `X11:= 0; LOOP X11 CMO.UR X11; WHILE X11 > 0`
 the cache management operation is applied to the entire cache specified by the .<cmo-type> field of the CMO.UR instruction.
