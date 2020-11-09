@@ -12,6 +12,7 @@ Proposed name: CMO.UR.\<cmo-specifier>
 
 Encoding: R-format
    * 2 registers: RD, RS1
+      * abbreviated CMO.UR.$id rd==rs1
       * R format actually has three registers: unused register RS2 is required to be zero
       * Register numbers in RD and RS1 are required to be the same
          * Why?: restartability
@@ -23,7 +24,7 @@ Assembly Syntax:
 * CMO.UR.\<cmo-specifier> rd,rs1,x0
 
 But, since register numbers in RD and RS1 are required to be the same, and RS2 is required X0, assemblers are encouraged to provide the single register operand version
-* CMO.VAR.\<cmo-specifier> rd_and_rs1
+* CMO.UR.\<cmo-specifier> rd_and_rs1
 
 
 Operands:
