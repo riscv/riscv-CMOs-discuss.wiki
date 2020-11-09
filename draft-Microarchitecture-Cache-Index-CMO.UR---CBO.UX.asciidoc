@@ -5,9 +5,7 @@ Some situations require cache management operations that are NOT associated with
 
 E.g. if an entire cache needs to be invalidated, it is inefficient to iterate over every possible address that might be in the cache.
 
-See (man, I hate asciidoc links -= [wiki links] are much easier.) 
-
-<<CBO.UX-vs-CMO.ALL-vs-CMO.UR.asciidoc>>(link)
+See (man, I hate asciidoc links - [wiki links] are much easier.) 
 
 include::CBO.UX-vs-CMO.ALL-vs-CMO.UR.asciidoc[]
 
