@@ -20,9 +20,10 @@ Many machines have FSMs that iterate over  the entire cache specified, and/or bu
 Problems with CMO.ALL include
 
 *  interruptability/restartability with partial progress
-   * 
+**  frequently CMO.ALL  implementations are not interruptible.
+***  This is not acceptable for many systems, especially real-time.
 
-This proposal defines instructions in such a way that allows <<possible_implementations_ranging_from_cache_line_at_a_time_to_full_address_range>>,
+This proposal defines instructions in such a way that allows <<possible_implementations_ranging_from_cache_line_at_a_time_to_full_cache>>,
 with a loop such as that below:
 
 include::microarchitecture-range-loop.asciidoc[]
