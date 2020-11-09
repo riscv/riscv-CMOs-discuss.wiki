@@ -4,6 +4,13 @@ This is the wiki for the RISC-V CMOs (Cache Management Operations) Technical Gro
 
 [[RISC-V standard disclaimer]]
 
+## CMO TG meeting minutes
+
+* older minutes on email - will be moved here
+
+[[Meeting 11-09-2020]]
+
+
 ## Migrate to Confluence wiki
 
 This GitHub wiki will hopefully soon be obsolete, migrated to RISC V's new official Confluence wiki, https://wiki.riscv.org. 
