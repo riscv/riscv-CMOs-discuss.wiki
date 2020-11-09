@@ -40,7 +40,7 @@ include::microarchitecture-range-loop.asciidoc[]
 
 Assuming that we have a 3 register  encoding XXX_rd,rs2,rs1 ( although it turns out that we may only need two registers)
 
-CMO.UR rd==rs1 
+*CMO.UR* rd==rs1 
 
 * used in a loop to iterate over a range or sequence of  cache entry numbers or indexes.   the range starting at zero and ending at zero is the entire cache.
    **  RS1 = etart index. RS1 == X0 when starting to invalidate the cache. RS1  is some opaque value if interrupted.
@@ -55,13 +55,13 @@ CMO.UR rd==rs1
 *  no return value
 *  unused fields RD==RS2==X0 
 
-CMO.ALL
+*CMO.ALL*
 
 *  operates on the entire cache
 *  GLEW RECOMMENDATION: we should not provide this CMO.ALL, instead providing only CMO.UR and possibly CBO.UX
 
 
-=== CMO.UR
+=== *CMO.UR* - details
 
 Proposed name: CMO.UR.<cmo_specifier>
 
@@ -78,11 +78,11 @@ Encoding: R-format
 
 Assembly Syntax:
 
-* CMO.UR.<cmo_specifier> rd,rs1,x0
+* *CMO.UR*.<cmo_specifier> rd,rs1,x0
 
 But, since register numbers in RD and RS1 are required to be the same, and RS2 is required X0, assemblers are encouraged to provide the single register operand version
 
-* CMO.UR.<cmo_specifier> rd_and_rs1
+* *CMO.UR*.<cmo_specifier> rd_and_rs1
 
 Operands:
 
