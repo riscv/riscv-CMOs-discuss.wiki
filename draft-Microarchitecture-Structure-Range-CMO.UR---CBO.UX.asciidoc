@@ -22,19 +22,50 @@ Problems with CMO.ALL include
 *  interruptability/restartability with partial progress
 **  frequently CMO.ALL  implementations are not interruptible.
 ***  This is not acceptable for many systems, especially real-time.
+**  if interruptible,  issues with restartability
+***  CMO.ALL  can be made restart with partial progress if there is state like a CSR from which it resumes on return from an interrupt.
+****  but we dislike adding new state
+***  or, CMO.ALL  may be interruptible but may have to resume from the beginning on return from interrupt
+****   forward progress problems =>  highly undesirable
 
-This proposal defines instructions in such a way that allows <<possible_implementations_ranging_from_cache_line_at_a_time_to_full_cache>>,
+
+This proposal defines a CMO.UR  instruction in such a way that allows <<possible_implementations_ranging_from_cache_line_at_a_time_to_full_cache>>,
 with a loop such as that below:
 
 include::microarchitecture-range-loop.asciidoc[]
 
 == SUMMARY: Microarchitecture Structure Range CMOs
 
+=== Instruction encoding that supports all of XMOUR, CMO.ALL, and CBO.UX
+
+Assuming that we have a 3 register  encoding XXX_rd,rs2,rs1 ( although it turns out that we may only need two registers)
+
+CMO.UR rd==rs1 
+* used in a loop to iterate over a range or sequence of  cache entry numbers or indexes.   the range starting at zero and ending at zero is the entire cache.
+   **  RS1 = etart index. RS1 == X0 when starting to invalidate the cache. RS1  is some opaque value if interrupted.
+   ** RD =  index of next cache line that has not yet been processed. RD=0 =>  end of whole cache CMO
+* rd == rs1  is required  to provide a source/dest register that can be used to provide interruptability/restartability with partial progress
+*  implementations ranging from cache line at a time  through FSM entire cache through instantaneous clearing of valid bits.
+*  unused field  RS2==X0
+
+CBO.UX rs1
+*  operates upon only one cache entry, specified by RS1
+*  no return value
+*  unused fields RD==RS2==X0 
+
+CMO.ALL
+*  operates on the entire cache
+*  GLEW RECOMMENDATION: we should not provide this CMO.ALL, instead providing only CMO.UR and possibly CBO.UX
+
+
+=== CMO.UR
+
 Proposed name: CMO.UR.<cmo_specifier>
 
 Encoding: R-format
 
 * 2 registers: RD, RS1
+ ** abbreviated CMO.UR RD==RS1
  ** R format actually has three registers: unused register RS2 is required to be zero
  ** Register numbers in RD and RS1 are required to be the same
   *** Why?: restartability
@@ -53,8 +84,10 @@ But, since register numbers in RD and RS1 are required to be the same, and RS2 i
 Operands:
 
 * Input:
-  *** RS1 (RD/RS1) contains `start_entry` or `index`, the *_microarchitecture entry number_* for the specified cache at which the CMO will start
-   **** RS1 = zero is the first entry
+  ** RS1 (RD/RS1) contains `start_entry` or `index`, the *_microarchitecture entry number_* for the specified cache at which the CMO will start
+   ***  think of this as (set,way) -  starting from zero and ending at zero is a trick. 
+    **** See [[Why CMO.UR index range sequence  starts and ends at zero]]. 
+   *** RS1 = zero is the first entry
  ** type of operation and caches to which it is applied
   *** .*_<cmo_specifier>_*: i.e. specified by the encoding of the particular CMO.UR instruction
 * Output
@@ -64,7 +97,7 @@ Operands:
    **** Negative values of RD are reserved
 
 
-This instruction family is *_restartable after partial completion_*. E.g. on and exception such as a *_machine check error_* or a debug address breakpoint the output register RD is to the microarchitecture entry number where the exception was incurred.
+This instruction family is *_restartable after partial completion_*. E.g. on an interrupt or exceptionthe output register RD is to the microarchitecture entry number where the exception was incurred.
 Since the instruction is *_source/dest_*, with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.UR instruction will pick up execution where it left off.
 
 Similarly, implementations may only process part of the range specified by microarchitecture entry numbers [0,num_entries),
@@ -72,9 +105,9 @@ e.g. only the 1st cache line, setting RD/RS1 to an address _within_ the next cac
 Software using this instruction is required to wrap it in a loop to process the entire range.
 
 The .<cmo_specifier> derived from the instruction encoding (not a general-purpose register operand) specifies operations such as
-
-* CLEAN (write back dirty data, leaving clean data in cache)
-* FLUSH (writeback dirty data, leaving invalid data in cache)
+* CMO operation
+** CLEAN (write back dirty data, leaving clean data in cache)
+** FLUSH (writeback dirty data, leaving invalid data in cache)
 and other operations, as well as the caches involved. See *_CMO (Cache Management Operation) Types_*.
 (TBD: I expect that one or more of the .<cmo_specifier> will be something like a number identifying a group of CSRs loaded with an extended CMO type specification.)
 
@@ -86,6 +119,7 @@ In assembly code certain CMO specifiers will be hardlined, and others may be ind
 * CMO.UR.1
 
 [discrete]
+
 ==== Loops to support cacheline at a time implementations - CMO.UR
 
 include::microarchitecture-range-loop.asciidoc[]
