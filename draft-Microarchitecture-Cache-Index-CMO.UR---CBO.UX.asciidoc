@@ -135,7 +135,9 @@ include::microarchitecture-range-loop.asciidoc[]
 
 TBD:  make into AsciiDoc "notes" -  RISC-V standard way to indicate rationale, and separate normative from nonnormative text.
 
-=== [CBO.UX vs CMO.ALL vs CMO.UR]
+=== CBO.UX vs CMO.ALL vs CMO.UR
+
+include::CBO.UX-vs-CMO.ALL-vs-CMO.UR.asciidoc[]
 
 === CMO.UR Microarchitecture Entry Range - countdown
 
@@ -208,7 +210,6 @@ by stepping the index by -4
 in a non-standard loop structure.
 
 See <<CMO.UR indexes should not be created out of thin air>>.
-====
 
 === *_Advisory vs Mandatory CMOs_*
 
