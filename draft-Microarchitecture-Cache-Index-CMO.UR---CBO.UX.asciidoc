@@ -5,8 +5,10 @@ Some situations require cache management operations that are NOT associated with
 
 E.g. if an entire cache needs to be invalidated, it is inefficient to iterate over every possible address that might be in the cache.
 
+See include::CBO.UX-vs-CMO.ALL-vs-CMO.UR.asciidoc[] for a detailed discussion  of design alternatives. Briefly:
+
 Some traditional RISC ISAs instructions that invalidate by (set,way).
-[[ if bound to an instruction]]  we call this CBO.UX.?? -- CBO  standing for "Cache Block Operation", UX standing for " microarchitecture index" e.g. (set,way), ?? being  other fields such as  the actual operation (CLEAN, DISCARD, INVALIDATE, INVALIDATE-S), and cache(s) involved.
+[[if bound to an instruction]]  we call this CBO.UX.?? -- CBO  standing for "Cache Block Operation", UX standing for " microarchitecture index" e.g. (set,way), ?? being  other fields such as  the actual operation (CLEAN, DISCARD, INVALIDATE, INVALIDATE-S), and cache(s) involved.
 
 Problems with CBO.UX include:
 
