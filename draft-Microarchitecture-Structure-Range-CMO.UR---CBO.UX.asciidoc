@@ -6,10 +6,21 @@ Some situations require cache management operations that are NOT associated with
 E.g. if an entire cache needs to be invalidated, it is inefficient to iterate over every possible address that might be in the cache.
 
 Some traditional RISC ISAs instructions that invalidate by (set,way).
-Problems with this include:
-exposing microarchitecture details to code that might otherwise be portable,
-inability to take advantage of hardware optimizations like bulk invalidates and state machines,
-etc.
+[[ if bound to an instruction]]  we call this CBO.UX.?? -- CBO  standing for "Cache Block Operation", UX standing for " microarchitecture index" e.g. (set,way), ?? being  other fields such as  the actual operation (CLEAN, DISCARD, INVALIDATE, INVALIDATE-S), and cache(s) involved.
+
+Problems with CBO.UX include:
+
+* exposing microarchitecture details to code that might otherwise be portable
+
+* inability to take advantage of hardware optimizations like bulk invalidates and state machines
+
+
+Many machines have FSMs that iterate over  the entire cache specified, and/or bulk invalidates  that "instantaneously"  invalidate a cache for some operations and/or some entries. [[If bound to an instruction]]  we call this CMO.ALL.$id.  
+
+Problems with CMO.ALL include
+
+*  interruptability/restartability with partial progress
+   * 
 
 This proposal defines instructions in such a way that allows <<possible_implementations_ranging_from_cache_line_at_a_time_to_full_address_range>>,
 with a loop such as that below:
