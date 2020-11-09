@@ -60,6 +60,7 @@ Assuming that we have a 3 register  encoding XXX_rd,rs2,rs1 ( although it turns 
 *  operates on the entire cache
 *  GLEW RECOMMENDATION: we should not provide this CMO.ALL, instead providing only CMO.UR and possibly CBO.UX
 
+'''
 
 === *CMO.UR* - details
 
