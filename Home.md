@@ -10,6 +10,11 @@ Subsequently will separate.
 
 Welcome to the riscv-CMOs-discuss wiki!
 
+<blockquote>
+Looks like I made a stupid error, and merged new into old rather than vice versa. 
+Fix tomorrow.
+</blockquote>
+
 The new GitHub repo riscv-CMOs-discuss and its wiki
 
 were created so tat wee can split the old GitHub repo riscv-CMOs and wiki
