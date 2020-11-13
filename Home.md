@@ -1,12 +1,12 @@
 "Merging"
-* new riscv-CMOs-discuss/w2iki/Home.md
+* new riscv-CMOs-discuss/wiki/Home.md
 * and old new riscv-CMOs/wiki/Home.md
 
 by concatenating.
 
 Subsequently will separate.
 
-# new riscv-CMOs-discuss/w2iki/Home.md
+# new riscv-CMOs-discuss/wiki/Home.md
 
 Welcome to the riscv-CMOs-discuss wiki!
 
@@ -17,7 +17,7 @@ Fix tomorrow.
 
 The new GitHub repo riscv-CMOs-discuss and its wiki
 
-were created so tat wee can split the old GitHub repo riscv-CMOs and wiki
+were created so that we can split the old GitHub repo riscv-CMOs and wiki
 
 into two pieces
 
@@ -33,9 +33,9 @@ riscv-CMOs-discuss + wiki
 At the time of writing (2020-11-12) I am propagating the old wiki to this new wiki.  Have already done so for the main repo.
 
 
-# new riscv-CMOs/wiki/Home.md
+# old riscv-CMOs/wiki/Home.md
 
-
+...the below...
 
 # riscv-CMOs wiki
 
