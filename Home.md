@@ -16,3 +16,10 @@ riscv-CMOs-discuss + wiki
     * at first, mainly for wiki access
 
 At the time of writing (2020-11-12) I am propagating the old wiki to this new wiki.  Have already done so for the main repo.
+
+---
+
+Propagating the old wiki history by "merging" it into the new wiki - in progress - but suspending overnight.
+
+(Looks like I made a stupid mistake, and merged the new into the old. Wrong direction.)
+
