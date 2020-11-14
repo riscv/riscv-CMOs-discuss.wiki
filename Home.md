@@ -6,8 +6,6 @@ by concatenating.
 
 Subsequently will separate.
 
-[issues wrt repo and wiki split](https://github.com/riscv/riscv-CMOs-discuss/wiki/issues-wrt-repo-and-wiki-split)
-
 [issues wrt repo and wiki split](https://github.com/riscv/riscv-CMOs/wiki/issues-wrt-repo-and-wiki-split)
 
 # new riscv-CMOs-discuss/wiki/Home.md
