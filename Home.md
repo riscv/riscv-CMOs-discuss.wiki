@@ -1,10 +1,4 @@
-"Merging"
-* new riscv-CMOs-discuss/wiki/Home.md
-* and old new riscv-CMOs/wiki/Home.md
-
-by concatenating.
-
-Subsequently will separate.
+WIP: separating/disentangling repos/wikis split (split to get access control).
 
 [issues wrt repo and wiki split](https://github.com/riscv/riscv-CMOs/wiki/issues-wrt-repo-and-wiki-split)
 
