@@ -1,7 +1,6 @@
 __TOC__
-_TOC_
 
-= We need Instruction Encoding: Non-temporal hint on load/stores, vs separate instructions =
+= Instruction Encoding: Non-temporal hint on load/stores, vs separate instructions =
 
 In meeting 2020-11-23 I thought that I heard somebody say
 
@@ -26,23 +25,23 @@ More expensive in terms of instruction encodings, but less expensive in terms of
 
 
 
-If you were talking about having a non-temporal load instruction that does not have an imm12 offset, sure, that saves instruction encodings.   But then you are adding dynamic instructions and dataflow depth.  Which brings us back to one of the other argumehts we were having: the "it's [not] okay to add instructions to critoal loops"
+If you were talking about having a non-temporal load instruction that does not have an imm12 offset, sure, that saves instruction encodings.   But then you are adding dynamic instructions and dataflow depth.  Which brings us back to one of the other arguments we were having: the [[is it or is it not okay to add instructions to critical loops]].
 
 
 = Hint bits on loads and stores are great - but 32-bit instructions run out =
 
 
-In general, BTW, I would *love* to have a whole slew of hints attachedo loads (and stores, and AMOs, and...):  non-temporal, which level of cache to place in, critical vs not (for OOO scheduling),  ...  But 32-bit RISC instruction sets basically run out of room, at least as long as you have to have reg+offset addressing.   Such bits can be better afforded on M[rs1] only memory accesses, at the cost of extra instructions for address computation.   When we start defining instructions of length 48-bit or 64-bit, or even 128-bit (like some GPUs), such hints may be easier to accomodate
+In general, BTW, I would *love* to have a whole slew of hints attached to loads (and stores, and AMOs, and...):  non-temporal, which level of cache to place in, critical vs not (for OOO scheduling),  ...  But 32-bit RISC instruction sets basically run out of room, at least as long as you have to have reg+offset addressing.   Such bits can be better afforded on M[rs1] only memory accesses, at the cost of extra instructions for address computation.   When we start defining instructions of length 48-bit or 64-bit, or even 128-bit (like some GPUs), such hints may be easier to accommodate
 
 Oftentimes there is a separate CMO instruction like CLFORGET that provides almost the same functionality as a hint bit attached to a load or store.  Saving encodings wrt hint+M[reg+imm]+...  Adding extra instructions compared to hint+M[reg+imm].  But adding <= dynamic instructions compared to hint+M[reg].
 
 
-I am going to close this email here, restricting it to discussing instruction encodings of non-te,poral vs flush. 
+I am going to close this email here, restricting it to discussing instruction encodings of non-temporal vs flush. 
 
 
 I will go on and discuss other aspects of non-temporal vs CMO.CLFORGET in https://github.com/riscv/riscv-CMOs-discuss/wiki/Non-temporal-loads-vs-CMOs-in-loops. 
 
-
+= CLFORGET to reduce buss traffic
 
 Although...   I should add that non-temporal also misses the point of CMO.CLFORGET == DISCARD, avoiding the unnecessary writeback of dirty data. Lest people panic about security implications, we can discuss those in htps://github.com/riscv/riscv-CMOs-discuss/wiki/Avoid-Unnecessary-Writebacks
 
@@ -66,6 +65,3 @@ Naturally, because (a) having two such markings wastes precious encoding space (
 At the very least you need to provide examples of exactly where, in code that has multiple accesses to the same cache line, you would apply your non-temporal hint.
 
 At the cost of extra instructions, CMO.CLFORGET allows a compiler to software pipeline the "I don't need to use this any more" indication, and provide an arbitrary, tunable, delay.  1 such instruction per cache line if M[reg+imm12].  2 or more if M[reg].
-
-
---- Sorry: Typos (Speech-Os?) Writing Errors <= Speech Recognition <= Computeritis
