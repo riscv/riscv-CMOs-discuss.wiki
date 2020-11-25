@@ -64,4 +64,33 @@ Naturally, because (a) having two such markings wastes precious encoding space (
 
 At the very least you need to provide examples of exactly where, in code that has multiple accesses to the same cache line, you would apply your non-temporal hint.
 
-At the cost of extra instructions, CMO.CLFORGET allows a compiler to software pipeline the "I don't need to use this any more" indication, and provide an arbitrary, tunable, delay.  1 such instruction per cache line if M[reg+imm12].  2 or more if M[reg].
+
+At the cost of extra instructions, CMO.CLFORGET allows a compiler to software pipeline the "I don't need to use this any more" indication, and provide an arbitrary, tunable, delay.  1 such instruction per cache line if M[reg+imm12].  2 or more if M[reg].  You can do this with nontemporal without adding extra instructions and/or  a CSR to control the  flush behind delay.
+
+However, this comes  with the usual cost for software pipelining: loop startup or prologue.  It is not unusual for the prologue to be larger than the software scheduled loop body,  which makes it challenging to use for code size limited embedded systems. The sort of thing that Bob Rau Cydra/Itanium cyclic predicates  resolve -  an approach which is not viable for RISC-V.   Prefetch instructions  can be placed in a software pipelined loop without requiring any prologue,  but allocation hint CMO instructions  can be more problematic. Especially the CMO.FORGET=DISCARD  flavor, which is destructive.
+
+= Compatibility =
+
+RISC-V already contains hint instruction encodings -  it is only a question of whether we wish to  confused some of these hint instruction encodings for software prefetches
+
+AFAIK RISC-V does not contain hint bitfields in existing loads  and stores.
+
+Ucode that uses such hint instructions, whether prefetches or  the allocation CMOs, will run on old machines. Because the hint instructions are NOPs on old machines.
+
+Whereas new code that uses a newly defined load or store instruction with a nontemporal bit may not run correctly  on old machines.  if the old machine implementation traps illegal instruction encodings, it could be  emulated -  but at the very least that requires new trap and emulate software.  IIRC RISC-V allows implementations to not trap and emulate illegal instruction encodings, particularly for low end systems that want to save  decode hardware ( illegal instruction decoding is often more expensive than legal instruction decoding).
+
+i.e.  hint prefetch and CMO instructions are more compatible: ucode using these instructions can run on old machines. Nontemporal bits are not compatible in this new --> old sense.
+
+See [[new vs old code compatibility issues]].
+
+
+
+=  prefetches and other CMOs for loop performance =
+
+By the way, when I propose a CMO for cache line deallocation control inside loops of firm M[reg+imm],
+I do '''not'''  mean that all CMOs should have M[reg+imm].  Obviously expensive  In terms of instruction encodings.
+
+I only mean that one (stretch two) flavor of CMO.CLFORGET  should have the same sort of M[rs1+imm] hint encodings 
+that can be anticipated for PREFETCH.R and PREFETCH.W.  
+
+As I have tried to explain in many places, software prefetch instructions are of questionable value on many advanced microarchitectures. But have proven value on many simple microarchitectures,  especially those of low end embedded microcontroller systems and HPC systems.
