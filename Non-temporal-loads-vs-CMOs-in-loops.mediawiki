@@ -5,7 +5,7 @@ _TOC_
 
 In meeting 2020-11-23 I thought that I heard somebody say
 
-"It is less expensive in terms of instruction encodings to have a single non-temporal bit in a load instruction than it is to have a "cacheline firgot" instruction that has M[rs1+imm12]
+"It is less expensive in terms of instruction encodings to have a single non-temporal bit in a load instruction than it is to have a "cacheline forgot" instruction that has M[rs1+imm12]
 
 
 This is so obviously incorrect that I hope I mis-heard...
