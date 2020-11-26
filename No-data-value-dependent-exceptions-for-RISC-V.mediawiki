@@ -1,6 +1,6 @@
 __TOC__
 
-= Design  principle: avoid data value dependent exceptions =-
+= Design  principle: avoid data value dependent exceptions =
 
 It seems to be highly desired by the original RISC-V architects like Andrew Waterman and Krste Asanovic
 that there be no data value dependent Exceptions (traps/faults/whatever) in RISC-V.
@@ -9,7 +9,25 @@ As far as I can tell, and as they have informed me, there are at the moment no s
 
 (Some folks think that this is incorrect. If so, please point us to examples. 
 I suspect that the original RISC-V architects are correct for the so far approved specs, unpriv, priv, and probably V spec.
-But it would be really good to know if that is not true for the specs, and also for specs that are underway in their TGs but not yet appproved.)
+But it would be really good to know if that is not true for the specs, and also for specs that are underway in their TGs but not yet approved.)
+
+== How hard rule is this? ==
+
+This is not a hard and fast requirement of the RISC-V ISA.
+As far as I can tell, it is not in any of the RISC-V specifications, not even as rationale.
+
+It is just a design principle that the original architects say they  followed,
+and which they recommend be followed
+by future RISC-V ISA extensions.
+
+Not necessarily by implementations. Implementations are free to define implementation specific data value  dependent exception.
+e.g. to trap and emulate certain unusual values, like the classic  FP denorm and NaN  support.
+But  there is no portable way of coding such trap handlers. Not until a [[standard ways to do common but non-standard things|standard for such nonstandard behavior]] is created. 
+
+<ul>
+Glew prediction: I give it five years. Until then, this will be a source of fragmentation of ISA and portable code.
+</ul>
+
 
 = what exceptions are allowed? =
 
@@ -95,6 +113,17 @@ It doesn't help you if the code lacks such checks, and the need for them was onl
 
 Once again,  RISC-V implementations can always provide implementation specific trap and emulate.
 
+Note:  integer overflow exceptions are NOT something you can trap and emulate to remain compatible with the RISC-V ISA definition.
+Of necessity, if you are going to do things like killing a process or  handling the integer overflow in a safe way,
+you are extending the ISA, not implementing the existing definition.
+The only way you can be compatible with the existing definition is to provide a binary patch.
+
+(or possibly an  [[instruction encoding or opcode dependent debug exception]])
+
+note: this and some other similar statements are my own opinion,  and certainly not those of the RISC-V organization. 
+I should probably move them out of this RISC-V GitHub repo/wiki, and move it to my personal [[https://github.com/AndyGlew/comp-arch.net/wiki|computer architecture repo/wiki]].
+But nevertheless I think they are relevant RISC-V discussions, although certainly not appropriate to actual RISC-V proposals
+
 == FP exceptions for NaNs and denorms are so twentieth century ==
 
 With respect to the common floating-point exceptions, NaNs and  denorms,  more and more real  Implementations just does the whole thing in hardware and/or  uses  Non-IEEE  approaches like flush to zero. 
@@ -116,6 +145,9 @@ We are all familiar with debug breakpoints or watch points that generate excepti
 It is also possible and often useful to define debug breakpoints on particular data values. Typically  comparing bits under a certain mask.
 
 The rule on no data value dependent exceptions for RISC-V means that this cannot be part of the architecture. As usual, it can be provided in an implementation specific manner.
+
+See also [[instruction encoding or opcode dependent debug exception]].
+
 
 ==  harder to patch FDIV like bugs ==
 
