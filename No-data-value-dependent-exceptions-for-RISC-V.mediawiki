@@ -11,7 +11,7 @@ As far as I can tell, and as they have informed me, there are at the moment no s
 I suspect that the original RISC-V architects are correct for the so far approved specs, unpriv, priv, and probably V spec.
 But it would be really good to know if that is not true for the specs, and also for specs that are underway in their TGs but not yet approved.)
 
-== How hard rule is this? ==
+== How hard a rule is this? ==
 
 This is not a hard and fast requirement of the RISC-V ISA.
 As far as I can tell, it is not in any of the RISC-V specifications, not even as rationale.
@@ -77,11 +77,64 @@ NEXT:  you can use this knowledge not just for postretirement execution, but to 
 
 It is obviously easier to do this if you can know at decode time whether such data value dependent exceptions are possible.   RISC-V permits such implementations, although does not require them.  Data value dependent exceptions  can be provided, but are HW  implementation specific, and do not necessarily interfere with RISC-V ISA compatibility as long as the trap and emulate code complies
 
+
+== FP exceptions for NaNs and denorms are so twentieth century ==
+
+With respect to the common floating-point exceptions, NaNs and  denorms,  more and more real  Implementations just does the whole thing in hardware and/or  uses  Non-IEEE  approaches like flush to zero. 
+
+GPUS  led the way in this regard, because taking an exception on a GPU is even more difficult than it is on a CPU. And in fact,  historically many GPUs  but not/cannot take exceptions at all.  even page-fault support for GPUs is only recent. Doing it all in hardware avoided these issues.
+
+At first GPUs tended to use  flushed zero per denorms,  And what ever for NaNs support.
+
+As GPUs became more commonly used in HPC applications, NaN became more common.  eventually, denorm support in hardware, directly, without slowdown.
+
+
+== no good standards for user level exceptions ==
+
+It is possible to imagine user level code that takes advantage of exceptions. For the purposes of this page, date of value dependent exceptions, like integer overflow in a dynamically typed language, to overflow from a 32 or 64-bit integer into BigNum handling. 
+
+(The literature, mostly academic but some infamous industry implementations, and not just LISP machines,  has also proposed user level exceptions for things like dynamic on-the-fly  profiling for jitters.  The sort of thing posed by [[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.57.9800&rep=rep1&type=pdf|Using hardware counters to improve dynamic compilation]], but with less OS overhead.  some have even proposed taking such exceptions on cache fills and  evictions.)
+
+However,  there is no good standard for such exceptions wrt user code. Neither with exceptions directly going to user level exception handlers, no not even with the exception going to the operating system, but the OS providing services to the user process. 
+
+(What about UNIX/Linux signals?  [[https://www.win.tue.nl/~aeb/linux/lk/lk-5.html|Received wisdom]] is
+''The three most common things to do in a signal handler are (i) set a flag variable and return immediately, and (ii) (messy) throw away all the program was doing, and restart at some convenient point, perhaps the main command loop or so, and (iii) clean up and exit.'' Some might go so far as to say (1) and (3) these are the only things you can safely and portably do  in a signal handler, and (2)  is possible only with knowledge of specific ABIs, compilers,  and runtimes,  and is therefore much less  portable.)
+
+Exception handling is portable at the OS level, with respect to page-faults,  etc.  but this is of much less interest with spec to data value dependent exceptions, except as described  elsewhere.
+
+Lacking standards, there is much less motivation to provide user level exception handlers. And in particular data value dependent exceptions.
+
+This has not always been the case: for example, at the dawn of RISC  programming languages such as Pascal that  required integer overflow detection were common. Hence early RISC ISA's like MIPS dedicating a large fraction  of their instruction encoding space to having both overflow handling and non-overflow handling of most common integer instructions. (And also  leading to confusion such as ADD  being the  mnemonic for  signed integer add with overflow detection,  and ADDU  being the  mnemonic not just for unsigned addition, but also for signed addition without integer overflow trapping.)
+
+=  consequences and limitations =
+
+==  data value debug breakpoints ==
+
+We are all familiar with debug breakpoints or watch points that generate exceptions at memory addresses or program counters.
+
+It is also possible and often useful to define debug breakpoints on particular data values. Typically  comparing bits under a certain mask.
+
+The rule on no data value dependent exceptions for RISC-V means that this cannot be part of the architecture. As usual, it can be provided in an implementation specific manner.
+
+See also [[instruction encoding or opcode dependent debug exception]].
+
+
+==  harder to patch FDIV like bugs ==
+
+Remember the [[https://en.wikipedia.org/wiki/Pentium_FDIV_bug|infamous Intel F div bug]]?
+
+Bad results for only a few  particular input values?
+
+No data value dependent exceptions makes  this harder to patch.   e.g. you cannot use [[#data value debug breakpoints]]. 
+(Although Intel did not do this -  the patches on existing silicon  intercepted all FDIVs.)
+
+
+
 ==  integer overflow  and security bugs ==
 
 Integer overflows are one of the most common causes of security bugs exploited by malware. Often not the integer overflow of itself, but because the overflow or zero divide results in a bad memory address.
 
- RISC-V Does not provide integer overflow exceptions. The unprivspec says
+RISC-V does not provide integer overflow exceptions. The unprivspec says
 
 <ul>
 We did not include special instruction-set support for overflow checks on integer arithmetic
@@ -123,43 +176,6 @@ The only way you can be compatible with the existing definition is to provide a 
 note: this and some other similar statements are my own opinion,  and certainly not those of the RISC-V organization. 
 I should probably move them out of this RISC-V GitHub repo/wiki, and move it to my personal [[https://github.com/AndyGlew/comp-arch.net/wiki|computer architecture repo/wiki]].
 But nevertheless I think they are relevant RISC-V discussions, although certainly not appropriate to actual RISC-V proposals
-
-== FP exceptions for NaNs and denorms are so twentieth century ==
-
-With respect to the common floating-point exceptions, NaNs and  denorms,  more and more real  Implementations just does the whole thing in hardware and/or  uses  Non-IEEE  approaches like flush to zero. 
-
-GPUS  led the way in this regard, because taking an exception on a GPU is even more difficult than it is on a CPU. And in fact,  historically many GPUs  but not/cannot take exceptions at all.  even page-fault support for GPUs is only recent. Doing it all in hardware avoided these issues.
-
-At first GPUs tended to use  flushed zero per denorms,  And what ever for NaNs support.
-
-As GPUs became more commonly used in HPC applications, NaN became more common.  eventually, denorm support in hardware, directly, without slowdown.
-
-
-
-=  consequences and limitations =
-
-==  data value debug breakpoints ==
-
-We are all familiar with debug breakpoints or watch points that generate exceptions at memory addresses or program counters.
-
-It is also possible and often useful to define debug breakpoints on particular data values. Typically  comparing bits under a certain mask.
-
-The rule on no data value dependent exceptions for RISC-V means that this cannot be part of the architecture. As usual, it can be provided in an implementation specific manner.
-
-See also [[instruction encoding or opcode dependent debug exception]].
-
-
-==  harder to patch FDIV like bugs ==
-
-Remember the [[https://en.wikipedia.org/wiki/Pentium_FDIV_bug|infamous Intel F div bug]]?
-
-Bad results for only a few  particular input values?
-
-No data value dependent exceptions makes  this harder to patch.   e.g. you cannot use [[#data value debug breakpoints]]. 
-(Although Intel did not do this -  the patches on existing silicon  intercepted all FDIVs.)
-
-
-
 
 
 
@@ -249,7 +265,7 @@ operation ∞ × 0 + qNaN.
 </li>
 
 "Exceptional conditions" does not mean "exception  that  redirects control flow out of user code to an exception handler".
- it just means that The RISC-V ISA requires the appropriate values,  e.g. the canonical man, to be produced and placed in the destination register, and the appropriate  sticky flags to be set in the  floating-point status register.
+it just means that The RISC-V ISA requires the appropriate values,  e.g. the canonical man, to be produced and placed in the destination register, and the appropriate  sticky flags to be set in the  floating-point status register.
 
 Also, observe that implementations are allowed to provide data dependent traps to machine mode software handlers".  the architecture just does not require it of all implementations.  the trap handler, if it returns, is required to put values in destination register and floating-point status flags as required by the ISA.
 
