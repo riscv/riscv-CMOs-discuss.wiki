@@ -28,6 +28,9 @@ But  there is no portable way of coding such trap handlers. Not until a [[standa
 Glew prediction: I give it five years. Until then, this will be a source of fragmentation of ISA and portable code.
 </ul>
 
+== TBD: Move out of CMOs wiki  ==
+
+Although this wiki page was composed for the CMOs TG, to discuss CMOs related instruction definition issues related to wanting to avoid data value dependent exceptions, most of this discussion is not really CMO dependent, and should be moved out.
 
 = what exceptions are allowed? =
 
