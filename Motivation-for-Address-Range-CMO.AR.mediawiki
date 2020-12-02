@@ -1,0 +1,32 @@
+Why did we (Krste, Andrew, Ag) propose address range CMOs?
+
+__TOC__
+
+== CMO Trap and Emulation - and Performance ==
+
+It is quite common for systems, especially SOCs, to be "mash ups"  of IP from different vendors.
+E.g. the  CPU and L1 cache might be designed by one team,
+while the L2 or L3 or foobar caches are designed by completely different teams, sometimes accessed across bus bridges.
+
+While a system designed all in one place should reasonably have bus transactions that he CPU can propagate across whatever interconnected has to  performed the appropriate operations on external caches, it is quite common  for  such transactions to have trouble crossing bus bridges.
+Sometimes the  different buses do not have exactly the same transactions.
+More subtly,  oftentimes the ordering rules for those bus transactions are different.
+
+Moreover, the lowest common denominator for interfacing IP blocks is not bus transactions, but memory mapped I/O.  E.g. a cache IP block may expose MMIO registers that have to be written in particular patterns to perform a CMO/CBO.   For example
+
+    write M[$IP.MMIO_address] := physical address you wish to perform a cache management operation on.
+    write M[$IP.MMIO_op] := Encoding of the operation
+
+Obviously one can write  create a state machine that responds to a bus CMO  command and performs the iteration.  But this has problems that should be obvious:
+*  it's a pain to have to create such command to MMIO  state machines
+*  even if you plan on creating such translators,  you will almost certainly have memory transactions crossing over earlier. Often much earlier.
+*  but most important: e already have a really good state machine - the CPU.
+
+Why can't we use the CPU as the state machine to translate CPU CMO instructions to MMIOs (and other idiosyncrasies).
+
+We can...  by trap and emulate of CMO/CBO  instructions.
+
+But if you're doing a range of even two or three lines, trapping and emulating each one is bad performance.
+
+One of the best motivations for  address range CMO.AR  is to amortize this trap and emulate overhead. You take one trap for the entire range, rather than one trap for every line inside the range.
+
