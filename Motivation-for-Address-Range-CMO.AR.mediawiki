@@ -105,6 +105,29 @@ The sectors being independently present/ clean/dirty.
 I.e. sector size is the classic cache line size.
 SW can avoid [[false sharing problems]] by allocating data on the 64 byte sector boundary.
 
+<OL>
 See [[Sectored Cache Terminology]]
+</OL>
+
+It is probably most natural for a RISC-V implementation to report the cache line size/block size for CBOs as being 64 bytes.
+Mostly because increasing the false sharing granularity  has its own issues.
+But also in implementation,  to avoid having to have a state machine step over all the sectors of cache line,
+especially since the bus is probably a bottleneck.
+
+But: an operation like INVD  had obviously be performed  without needing a state machine:
+You only need to go to the address block, and clear all the sector valid bits.
+You don't need to  iterate over sector by sector, moving dirty lines to some outgoing  writeback queue.
+
+Some  general-purpose server bigots piss on INVD. It obviously has security issues, although  some embedded and HPC systems can make very effective use of it.  in fact, when somebody who  worked at a network processor company heard of the CMO TG, his number one request was for INVD.
+
+But the same principle can be applied as a performance optimization for any other operation but does not need to evict dirty data.
+Such as the [[Invalidate Clean, not Dirty]] operation.
+which has  none of the security issues of INVD.
+
+=> INVD and [[Invalidate Clean, not Dirty]] can  before X faster than  WBINVD/FLUSH/DCBF/EVICT  on such a sector cache implementation, even if there is absolutely no dirty data flush. If there is dirty data, ...
+
+But:  you cannot properly take advantage of this optimization without having an address range.
+
+
 
 
