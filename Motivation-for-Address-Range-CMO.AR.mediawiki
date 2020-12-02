@@ -93,7 +93,7 @@ Sometimes it is necessary to trap and emulate.
 
 When trap and emulate is your compatibility strategy, it is desirable to minimize the traps. Address range CMOs amortize the trap and emulate cost.
 
-= Hardware Optimizations for Address Range CMOs]] =
+= Hardware Optimizations for Address Range CMOs =
 
 It should be obvious to anybody with the slightest bit of imagination that you can do a lot of optimizations  or address range CMOs that you cannot do  for per cache line CBOs.
 
