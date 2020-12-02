@@ -4,9 +4,27 @@ __TOC__
 
 == CMO Trap and Emulation - and Performance ==
 
+== CMO Trap and Emulation - for [[Mash-Up Systems]] ==
+
 It is quite common for systems, especially SOCs, to be "mash ups"  of IP from different vendors.
 E.g. the  CPU and L1 cache might be designed by one team,
-while the L2 or L3 or foobar caches are designed by completely different teams, sometimes accessed across bus bridges.
+while the L2 or L3 or foobar caches are designed by completely different teams.
+Often from different companies.
+Sometimes accessed across bus bridges.
+
+<OL>
+Vertical companies, that design their own CPU and cache IP, will not have this problem.
+In a mature ecosystem,  e.g. ARM,  where bus standards for CMO operations are well-defined,
+there is a reasonably good chance that CPU and cache IP vendors  agree on bus transactions for CMOs.
+But in an immature ecosystem, or one that is rapidly innovating,
+there may be impedance mismatches with respect to CMO and other concepts.
+software may be needed to accommodate such impedance mismatches.
+<BL>
+<LI> IIRC  it took quite a few years  or the arm ecosystem become so mature.
+<LI>  Arguably the [[Intel x86 ecosystem  never became consistently mature with respect to CMOs]].  the thing that eventually led to consistent behavior was Intel designing everything,  becoming much less dependent on caches designed by others. 
+<LI> Also see [[#CMO innovations and compatibility]]
+</BL>
+</OL>
 
 While a system designed all in one place should reasonably have bus transactions that he CPU can propagate across whatever interconnected has to  performed the appropriate operations on external caches, it is quite common  for  such transactions to have trouble crossing bus bridges.
 Sometimes the  different buses do not have exactly the same transactions.
@@ -46,4 +64,5 @@ Q: Why not require SBI calls for large address ranges, but have  instructions th
 
 A:  where do you draw the boundary?   2 cache lines? 16 cache lines? ...
 
-Such a hybrid approach fragments the RISC-V ecosystem.  while slow trap and emulate code might run everywhere, compilers, etc., will probably need to have implementation specific switches to decide when to change from one to the other.
+Such a hybrid approach [[fragments the ecosystem wrt performance]].  while slow trap and emulate code might run everywhere, compilers, etc., will probably need to have implementation specific switches to decide when to change from one to the other.
+
