@@ -6,5 +6,7 @@ and at least three different implementations of sectary with different  performa
 
 TBD:  use David's terminology when available. And/or link to some common terminology.
 
+I am particularly fond of Jim Goodman's cache terminology:  transfer blocks, coherence blocks, address blocks, ...
+
 I am using Intel terminology,  or at least the terminology that was common at Intel until high Intel hired a lot of people from failing companies like DEC  that had their own terminology.
  
