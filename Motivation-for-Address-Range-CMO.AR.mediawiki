@@ -129,5 +129,21 @@ which has  none of the security issues of INVD.
 But:  you cannot properly take advantage of this optimization without having an address range.
 
 
+= "The bus is the bottleneck" is a fallacy that applies only for writeback caches  with dirty data == 
 
+I keep hearing people say that they don't believe that CMO performance matters,  that the bus will always be the bottleneck.
+* It should be evident to anybody with a little bit of sense that that is not true for writethrough caches.
+** While writeback caches are very common, they are far from universal.  
+** RISC-V should not be doing things that will handicap the performance  of implementations that wish to use writethrough caches.
+** Heck, even many systems with  writeback caches of an L1 or an L2 that are writethrough.  
+
+And even for writethrough caches, only when there is dirty data that needs to be flushed.
+* the operation [[get rid of clean stale data]]  does not incur bus traffic
+** unsafe: INVD
+** safe: [[Flush Clean not Dirty]]
+
+Although it is a truism that most writeback caches are almost completely dirty, it is not always true.
+Some workloads operate on large read-only data structures, and only write a small amount of output data.
+While you,  Mr. General-Purpose Server CPU Bigot, may not care about such workloads, 
+RISC-V should not be limited to  the workloads of general-purpose server CPUs.
 
