@@ -2,7 +2,7 @@ Why did we (Krste, Andrew, Ag) propose address range CMOs?
 
 __TOC__
 
-== CMO Trap and Emulation - and Performance ==
+= CMO Trap and Emulation - and Performance =
 
 == CMO Trap and Emulation - for [[Mash-Up Systems]] ==
 
@@ -66,3 +66,29 @@ A:  where do you draw the boundary?   2 cache lines? 16 cache lines? ...
 
 Such a hybrid approach [[fragments the ecosystem wrt performance]].  while slow trap and emulate code might run everywhere, compilers, etc., will probably need to have implementation specific switches to decide when to change from one to the other.
 
+== CMO innovations and compatibility ==
+
+We believe that CMOs are an area of potential innovation.
+
+e.g.  although the base set of CMO operations is well-known and small
+* WBINVD/FLUSH/DCBF/EVICT
+* INVD/DISCARD
+* WB/CLEAN
+
+There are many ideas for new CMO operations.
+
+E.g. [[Flush Clean Keep Dirty]]  Operation invented while working on the RISC-V CMO proposal,  which  improves performance when flushing stale data on a writeback cache. 
+
+E.g. CMO operations like SETLRU/DEMOTE
+
+E.g. operations like  way locking and line locking.
+
+E.g. operations that mitigate many of the security issues or INVD.
+
+We would always like to be able to innovate, without fragmenting the ecosystem. We would always like to have a story so that [[new instructions run on old machines]]  that do not have those instructions.
+
+While some of these operations can be implemented as NOPs or mapped to earlier operations, sometimes this is not possible.
+Sometimes it is necessary to trap and emulate.
+(Sometimes it is necessary to trap and kill,  but that would be unfortunate.)
+
+When trap and emulate is your compatibility strategy, it is desirable to minimize the traps. Address range CMOs amortize the trap and emulate cost.
