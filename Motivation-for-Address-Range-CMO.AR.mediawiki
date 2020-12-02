@@ -92,3 +92,19 @@ Sometimes it is necessary to trap and emulate.
 (Sometimes it is necessary to trap and kill,  but that would be unfortunate.)
 
 When trap and emulate is your compatibility strategy, it is desirable to minimize the traps. Address range CMOs amortize the trap and emulate cost.
+
+= Hardware Optimizations for Address Range CMOs]] =
+
+It should be obvious to anybody with the slightest bit of imagination that you can do a lot of optimizations  or address range CMOs that you cannot do  for per cache line CBOs.
+
+== Different CMO block sizes for different operations ==
+
+Consider a cache with four sectors per address block.
+E.g. four 64-byte sectors per 256-byte "line".
+The sectors being independently present/ clean/dirty.
+I.e. sector size is the classic cache line size.
+SW can avoid [[false sharing problems]] by allocating data on the 64 byte sector boundary.
+
+See [[Sectored Cache Terminology]]
+
+
