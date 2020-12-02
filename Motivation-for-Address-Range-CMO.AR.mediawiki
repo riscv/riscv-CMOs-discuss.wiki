@@ -30,3 +30,20 @@ But if you're doing a range of even two or three lines, trapping and emulating e
 
 One of the best motivations for  address range CMO.AR  is to amortize this trap and emulate overhead. You take one trap for the entire range, rather than one trap for every line inside the range.
 
+== Perhaps CMOs should be SBI calls rather than instructions?  ==
+
+If the trap and emulate overhead for a single cache line sized CBO/CMO  instruction is excessive -  to do things like interface to $IP MMIO - why not  define a system call or other privileged  call interface,  where the software called accesses the idiosyncratic  mechanisms?
+
+(In  RISC-V such a software call interface might be  part of the SBI.)
+
+In fact, it is possible, even quite likely, that the overhead of an SBI call might be lower than the overhead of a trap.
+
+But this is limiting:  people can make CMO instructions fast. In most circumstances.  But not all circumstances.   some of us believe we could even make  address range CMOs fast.
+
+ And, while we can always hope that privilege calls will become higher performance, that hasn't happened in more than 40 years. The state-of-the-art is that system calls and other privilege calls are slower than we would like.
+
+Q: Why not require SBI calls for large address ranges, but have  instructions that are usually fast for  Small address ranges?
+
+A:  where do you draw the boundary?   2 cache lines? 16 cache lines? ...
+
+Such a hybrid approach fragments the RISC-V ecosystem.  while slow trap and emulate code might run everywhere, compilers, etc., will probably need to have implementation specific switches to decide when to change from one to the other.
