@@ -129,7 +129,7 @@ which has  none of the security issues of INVD.
 But:  you cannot properly take advantage of this optimization without having an address range.
 
 
-= "The bus is the bottleneck" is a fallacy that applies only for writeback caches  with dirty data == 
+= "The bus is the bottleneck" is a fallacy that applies only for writeback caches  with dirty data =
 
 I keep hearing people say that they don't believe that CMO performance matters,  that the bus will always be the bottleneck.
 * It should be evident to anybody with a little bit of sense that that is not true for writethrough caches.
