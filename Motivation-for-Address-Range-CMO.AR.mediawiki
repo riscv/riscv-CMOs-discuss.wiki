@@ -93,6 +93,7 @@ Sometimes it is necessary to trap and emulate.
 
 When trap and emulate is your compatibility strategy, it is desirable to minimize the traps. Address range CMOs amortize the trap and emulate cost.
 
+
 = Hardware Optimizations for Address Range CMOs =
 
 It should be obvious to anybody with the slightest bit of imagination that you can do a lot of optimizations  or address range CMOs that you cannot do  for per cache line CBOs.
@@ -146,4 +147,19 @@ Although it is a truism that most writeback caches are almost completely dirty, 
 Some workloads operate on large read-only data structures, and only write a small amount of output data.
 While you,  Mr. General-Purpose Server CPU Bigot, may not care about such workloads, 
 RISC-V should not be limited to  the workloads of general-purpose server CPUs.
+
+= Kluge: lie about the block size?  please  say no =
+
+It has been suggested by AW that if we don't get address range CMOs, that some of our implementations  that need to do trap and emulate should lie or inflate the block size.
+
+E.g. if the true cache line size is 64 bytes, but we need to trap and emulate, then we might make the block size reported for the cache line at a time CBO operation 256 bytes. Thereby reducing the trap and emulate overhead by 4X.
+
+While this would reduce the trap and  emulate overhead, it would be quite regrettable. It would probably mean that malloc would have to allocate on the larger 256 byte granularity, rather than the true 64 byte granularity; i.e. malloc would be adapted for CMOs, not for false sharing the way it usually is.
+
+You can avoid the bad malloc granularity affect by always reporting the natural small cache line size for operations like  that affect dirty data WBINVD/FLLUSH/DCBF/EVICT,  paying the full trap and emulate performance costs for those operations, but not for operations that do not affect dirty data.  such as the sector can example elsewhere in this wiki page.
+
+While that doesn't help  trap and emulate performance of [[dirty vs clean CMOs|dirty CMOs]], it helps [[dirty vs clean CMOs|clean CMOs]].
+
+But it requires other minor but necessarily unfortunate changes to the CMO  ISA proposal. In particular, it requires that software to cover not just the cache line size any particular clash, but the cache line size used by any particular operation.
+
 
