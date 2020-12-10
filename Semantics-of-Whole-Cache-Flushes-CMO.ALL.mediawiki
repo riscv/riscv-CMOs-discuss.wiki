@@ -14,9 +14,6 @@ But that just begs the question: what is the semantics of individual CMO.IX?
 So I will reverse it:  we have agreed that CMO.IX  is only really useful or meaningful if it invalidates an entire cache:
 
  CMO.ALL
- 
-
- xCMO.ALL
 
 is equivalent to
 
