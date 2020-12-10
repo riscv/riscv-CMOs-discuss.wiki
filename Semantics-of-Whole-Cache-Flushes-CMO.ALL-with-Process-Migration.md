@@ -1,0 +1,1 @@
+An aspect of [[Semantics of Whole Cache Flushes CMO.ALL]] - Giving it a forwarding page so that it appears in whole page indexes, because it has been an issue that has inspired much FUD
