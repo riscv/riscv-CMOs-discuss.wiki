@@ -19,8 +19,6 @@ It might be smarter not to post the examples  until everything is fixed, but I w
 
 Even if I were posting this on my "Art of Computer Architecture" wiki,  which I eventually will,  such errors are bound to occur. 
 
-
-
 == No Need for FUD about block cache operations, whether by address of whole cache ==
 
 There has been a lot of unnecessary  FUD about process migration in the middle of a string of related CBOs.  without loss of generality I want to call that a multi-block CBO or a multi-block CMO. I.e. a cache flush that involves multiple cache lines.
@@ -41,7 +39,9 @@ not as much as there has been about process migration, but nevertheless some, su
 
 I will explain this as well. Again, briefly. And I should probably move it into a completely separate wiki page.
 
-See [[Semantics of CMO.ALL]]'s discussion of meaning in the presence of process migration.
+See [[Semantics of Whole Cache Flushes CMO.ALL]]'s discussion of meaning in the presence of process migration
+What for the hell of it I will create a forwarding page for [[Semantics of Whole Cache Flushes CMO.ALL with Process Migration]]'
+
 
 = SW managed process migration - Example: processors sharing L2$ =
 
