@@ -133,7 +133,53 @@ The only thing that is different about CMO.ALL  is that the statement is made ab
 
 OK,  let us be more precise about what " all addresses that might possibly be or have been in the cache" means.
 
-At any particular point in time t,  the processor is allowed to place in the cache a set S(t), whether via ordinary load and store operations, or via speculative execution  or prefetching,  where S(t)  is delimited by PMAs, PMPs, page tables.
+At any particular point in time T,  the processor is allowed to *place* in the cache a set S(T), whether via ordinary load and store operations, or via speculative execution  or prefetching,  where S(T)  is delimited by PMAs, PMPs, page tables.   Those hardware data structures that restrict S(t)  from being the entire address space may change over time.
+
+At any particular point in time T,  the set of all addresses that might be in the cache  is the union of all addresses A that  might have been accessible  or any time Tbtwn(A) since the last time an operation A was performed  that would guarantee,  i.e. make a statement, that the address was no longer present  had the specified property in   the cache(s) involved at time Tlast(A).  
+* the time values Tbtwn(A) and Tlast(A)   may differ by address because of the presence of by address CMO.EA
+**  if we only had to worry about CMO.ALL, then it would just be global Tbtwn and Tlast,  not dependent by address
+*  the time T  is not parameterized by address, because  of the simplifying assumption  that CMO.ALL is atomic, i.e. CMO.ALL  applies to all possible addresses  at the same time.
+
+But since we cannot assume that  CMO.ALL  is atomic we must further elaborate the specification.
+
+The statement above about all possible addresses needs to be elaborated to apply to which possible versions of possible addresses may be present.  Again, I'm just sketching the approach.
+
+QL:so how do we handle non-atomic CMO.ALL?  A:  by expressing it as a set of CMO.IX.
+
+But then how do we define a set of CMO.IX,  without requiring  microarchitecture concepts to be inserted in the ISA definition?
+
+Actually, the definition is in terms of a  something like CMO.EA operation on  he appropriate versions of all possible  addresses that might've been in the cache.   I say "something like"  to emphasize that CMO.ALL  does not operationally flush all possible addresses. However, it allows the statement that the CMO like FLUSH enables -0 e.g.  that the version in DRAM or outside the scope specified is ordered affter any version that was inside the sccope specified when the CMO.ALL was performed.
+
+But this defines CMO.ALL as a unuion of all CMO.EA  on all possible address/versions.  what does that have to do with CMO.IX?
+
+Well, unless we wish to expose the ISA to microarchitecture features such as the mapping of addresses to particular indexes (in general I do not want to do this).  I think the most abstract definition is  to act as if the cache is fully asssociative. Each CMO.IX might apply to any  possible address/version that might be in the  specified cache/domain/scope.
+
+I.e.  I think an appropriate, conservative, semantic model is that each CMO.IX  might affect every possible address that a CMO.ALL  might similarly affect at that time.   This is obviously not an operational definition, since obviously the operations would be hugely redundant. But it permits us to reason about a worst case set of addresses/versions  that might be affected by CMO.IX.
+
+However,  whereas CMO.ALL all makes a statement about all addresses, e.g.  it can guarantee that all dirty versions not ordered after the CMO.ALL  have been "exposed" outside of the domain/scope, CMO.IX is a statement about ANY, but not necessarily ALL.  Not "any one".  preferably not any finite number.   but any  subset of the set of possible addresses between size 0 and  maximum.
+
+These definitions  allow us to reason about CMO.ALL  when it's sequence of CMO.IX has been  interrupted or  preempted or migrated.   at any particular time in such a sequence, you can't make a statement about all. You can only make a statement about subsets varying between 0 and all.
+
+But, in an interval of instructions,  where every possible CMO.IX  or a cache has been performed,  you can make a statement about all possible addresses.    But of course the statement is not guaranteed  to be observable at any particular point in the middlee, only after the end.   and the initial conditions are not necessarily at the beginning, but any point between the beginning and the end.
+
+What about if you establish  multi processor memory ordering between  an individual CMO.IX an  instructions on other processors, or even on the same processor using  data  and control flow dependencies.
+
+Again, you have to reason about a range of Permitted behaviors.  any individual CMO that is ordered before may have touched nothing, or any subset up to the entire set of possible address/versions. The individual CMO is similarly imprecise. Subsequent CMOs similarly.
+
+Formal semantics do not specify a single state. They specify a range or set of permitted states.  The set of permitted states for an individual CMO.IX is quite large.  it is certainly larger than the set of permitted states that an "atomic" CMO.ALL can produce.  in fact, the spirit of permitted results states for CMO.ALL is always a strict  subset  of the set of permitted results states for CMO.IX,  since for any particular set of  CMO.IX, Any particular address/version may not yet been touched.
+
+== Oh shit, this is way too complicated... :-( ==
+
+No it is not.
+
+Formal semantics  for things like memory ordering  almost never specify a single  result state. They specify a range or set of permitted states.
+
+We have shown that all CMOs,  included CBO.EA,  can be considered to  semantic statements about the  versions of the specified addresses that are available inside and outside the specified cache domains, subsequent to memory ordering rules.
+
+...
+
+
+
 
 
 
