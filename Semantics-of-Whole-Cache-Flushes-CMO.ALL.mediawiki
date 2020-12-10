@@ -2,6 +2,8 @@ What are the semantics  of whole cache flush operations like CMO.ALL?
 
 In particular,  an issue that  as inspired much FUD:  what are the semantics of  such whole cache plus operations when a process migration might occur  in the middle,  i.e. when the whole cache flushed operation is not atomic with respect to process migration, or, that matter, interrupts. What does it mean for a whole cache flushed operation to be nonblocking, interruptible, preemptable, migratable?
 
+__TOC__
+
 = CMO.ALL = multiple CBO.IX = 
 
 First,  I like to define the semantics of a whole cache operation CMO.ALL
