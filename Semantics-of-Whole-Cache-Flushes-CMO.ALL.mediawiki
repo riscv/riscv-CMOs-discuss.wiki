@@ -35,7 +35,7 @@ But I will start by talking about the semantics of the "simple" by address at op
 A per address cache management operation has a fairly simple meaning that people are comfortable with:
 
 :CMO.op.$id EA addr; 
-:Performs the operation "op" on the cache $id  or the cache block containing "addr".
+::Performs the operation "op" on the cache $id  for the cache block containing "addr".
 
 It is convenient to say  on the cache $id,  but in reality it might be performed
 *  on that cache in isolation
@@ -89,6 +89,56 @@ I do not mean that it is atomic from the point of view of an observer  cross the
 [[All atomicity is relative]].
 
 OK, so we have the semantics of by address PMO operations CMO/EA defined above: 
+
+:CMO.op.$id EA addr; 
+::Performs the operation "op" on the cache $id  for the cache block containing "addr".
+
+Noting that  an operation like FLUSH or INVALID does not guarantee that the line is invalid after (a sequence of)  such operations,  but only that it has been flushed and/or invalidated.
+
+ so what does CMO.ALL mean?
+
+Operationally
+:CMO.ALL.op.$id; 
+::Performs the operation "op" on all  entries or blocks in the cache on the cache $id
+:: ..  or possibly a multi-cache domain, as in CMO.EA,  although I suspect many people  do not yet think that way -  and it doesn't affect the definition too much.
+
+But this is an operational definition of CMO.ALL, it's microarchitectures dependent on the size of the cache,  what addresses are in the cache.  CMO.EA  Guarantees that an address has been flushed from the cache, but it might not be in the cache in the first place.
+
+The following is a more abstract definition, that is not implementation specific.
+
+CMO.ALL allows a statement to be made  about the set of all addresses that might possibly be in the cache at the time the CMO.ALL is performed.
+
+The set of all addresses  that might possibly be in a cache" IS  an architectural property. Or at least it should be, although many ISAs are not explicit.  This set  is derived from the rules for speculation and prefetching. With "noncausal cacheability"  It is essentially every address that is marked as cacheable. In RISC-V idempotent, and reachable from the current modes.
+
+An operation like CMO.ALL.FLUSH  with maximal scope, i.e.  applying to all caches of the system,  means 
+* not that  a bus  writeback has been performed for every possible address -  since the vast majority of all possible addresses would probably not be in the cache and all
+* but it instead means that there is no dirty data  in any cache at the end
+**  more precisely,  in a uniprocessor system,  it means that main memory contains  versions of all addresses that were current as of the start of the flesh operation
+*** I put this "uniprocessor" constraint  to permit the language to be simple.
+**** In a multiprocessor system, we must provide further specifications about what versions are in memory or not
+*** For that matter, I have said "maximal scope"  once again to make the language simpler.  I'll try to tighten that up below
+
+
+A more specific operation like CMO.ALL.FLUSH.$id makes a statement about all possible addresses  that might be or have been in the cache $id (or in the cache domain or scope implied), saying any version that is subsequently in the cache is a versiojn ordered after thr CMO.ALL.FLUSH.$id
+
+More precisely, it is establishing an ordered relation on versions of all possible addresses.
+More precisely, a relationship "not ordered before" -  since the memory ordering model in general, and specifically for cache management operations, may be a partial order not a total order.
+
+PLEASE DON'T PANIC !! -  all of the things that I'm saying about versions  and cache  domains and scopes also apply to CMO.EA  by address operations.   It is just easier to say when you have a specific address,  because of my ability to express things in the English natural language. I hope that it will be more clear in a formal notation, but I'm not ready to prepare such a formal notation  at this time.
+
+The only thing that is different about CMO.ALL  is that the statement is made about all possible addresses that might have beat  the cache.
+
+...And possibly also  that most people think of CMO.ALL  operations applying to a single cache, not necessarily  a domain/scope related to a cache,  whereas domain/scope operations  appear to be obvious or intuitive for by address CMO.EA. E.g. people intuitively understand that CMO.EA.FLUSH.$inc  on an inclusive cache $inc  will also apply to all of the caches that it includes or covers.  but several times in our meetings people have product, thinking that a CMO.ALL.FLUSH  on an inclusive L2 cache will violate  the inclusion policy  by  flushing data from L2 but leaaving it behind in the included L1s.  I suppose it could, but that's not what we're talking about. If you do a CMO.ALL.FLUSH.$inc  on a strictly inclusive cache,  it will backwards invalidate  or howsoever else it maintains strict inclusion, and therefore  flush all of the caches it covers.    if you do not have a strictly inclusive cache, ...  then that depends.
+
+
+OK,  let us be more precise about what " all addresses that might possibly be or have been in the cache" means.
+
+At any particular point in time t,  the processor is allowed to place in the cache a set S(t), whether via ordinary load and store operations, or via speculative execution  or prefetching,  where S(t)  is delimited by PMAs, PMPs, page tables.
+
+
+
+
+
 
 
 
