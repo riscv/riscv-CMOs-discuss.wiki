@@ -1,6 +1,7 @@
 = no need for FUD with respect to process migration or CMO.ALL semantics =
 __TOC__
 
+==  TBD: fix heading levels ==
 ==  quick and dirty wiki page ==
 
 This wiki page is going to be prepared quick and dirty. I will not have time to elaborate the discussion in as much detail as many of the audience members will require. For now, I just wish to get it down as quickly as possible,  before I forget, and in the hopes that this brief description will be sufficient.
@@ -19,7 +20,7 @@ Going up a level, that's the whole point: almost exactly the same considerations
 
 BRIEFLY:  there is no problem in a coherent system.  in an incoherent system, if the OS supports process migration, it already has to do the right thing.
 
-= No need for FUD about semantics of CMO.ALL =
+== No need for FUD about semantics of CMO.ALL ==
 
 There has also been FUD about the semantics of CMO.ALL  whole cache operations.
 not as much as there has been about process migration, but nevertheless some, sufficient to cause panic.
