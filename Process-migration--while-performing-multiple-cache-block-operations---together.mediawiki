@@ -41,6 +41,8 @@ not as much as there has been about process migration, but nevertheless some, su
 
 I will explain this as well. Again, briefly. And I should probably move it into a completely separate wiki page.
 
+[[Semantics of CMO.ALL]]
+
 = SW managed process migration - Example: processors sharing L2$ =
 
 I will start off by discussing processors, P1, P2, P3...,  each with  tightly coupled L1$ (P1,$1), (P2,$2), ...  and a shared L2$ ($$)
