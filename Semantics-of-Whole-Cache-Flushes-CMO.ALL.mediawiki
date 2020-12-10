@@ -15,14 +15,14 @@ So I will reverse it:  we have agreed that CMO.IX  is only really useful or mean
 
  CMO.ALL
  ==
-   for all entries E in cache: CMO.IX E
-   ==
-   CMO.IX.L1 0
-   CMO.IX.L1 1
-   ...
-   CMO.IX.L1 nEntries - 1
+ for all entries E in cache: CMO.IX E
+ ==
+ CMO.IX.L1 0
+ CMO.IX.L1 1
+ ...
+ CMO.IX.L1 nEntries - 1
  
-So I will defined semantics of CMO.ALL,  but I will also extend it so that there is a  meaning for each individual CMO.IX
+So I will define semantics of CMO.ALL,  but I will also extend it so that there is a  meaning for each individual CMO.IX
 
 But I will start by talking about the semantics of the "simple" by address at operations, CMO.EA
 
