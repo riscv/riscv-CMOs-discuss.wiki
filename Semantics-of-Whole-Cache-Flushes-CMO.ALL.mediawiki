@@ -16,7 +16,7 @@ So I will reverse it:  we have agreed that CMO.IX  is only really useful or mean
  CMO.ALL
  
 
- x
+ xCMO.ALL
 
 is equivalent to
 
