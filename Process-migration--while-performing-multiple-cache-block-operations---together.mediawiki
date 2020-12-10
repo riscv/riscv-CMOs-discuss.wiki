@@ -41,7 +41,7 @@ not as much as there has been about process migration, but nevertheless some, su
 
 I will explain this as well. Again, briefly. And I should probably move it into a completely separate wiki page.
 
-[[Semantics of CMO.ALL]]
+See [[Semantics of CMO.ALL]]'s discussion of meaning in the presence of process migration.
 
 = SW managed process migration - Example: processors sharing L2$ =
 
