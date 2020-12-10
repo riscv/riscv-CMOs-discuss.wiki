@@ -1,10 +1,24 @@
 = no need for FUD with respect to process migration or CMO.ALL semantics =
 __TOC__
 
-==  TBD: fix heading levels ==
+
 ==  TBD: quick and dirty wiki page ==
 
 This wiki page is going to be prepared quick and dirty. I will not have time to elaborate the discussion in as much detail as many of the audience members will require. For now, I just wish to get it down as quickly as possible,  before I forget, and in the hopes that this brief description will be sufficient.
+
+===  TBD: fix heading levels ===
+===  TBD: fix Pseudocode examples ===
+I have made some errors in some of  the pseudocode examples,
+e.g. by forgetting the base address and some CMOs,
+and also by cut-and-paste  errors such as
+saying "T on P1"  when it should be "T on P2"
+
+I hope that the reader can look past such problems.
+I hope that the reader will not be scared off by such problems that are easily corrected.
+It might be smarter not to post the examples  until everything is fixed, but I will take the chance in the interest of speeding the discussion up.
+
+Even if I were posting this on my "Art of Computer Architecture" wiki,  which I eventually will,  such errors are bound to occur. 
+
 
 
 == No Need for FUD about block cache operations, whether by address of whole cache ==
@@ -34,7 +48,7 @@ I will start off by discussing processors, P1, P2, P3...,  each with  tightly co
 
 = Process Migration =
 
-and I will first discuss the case of coherency for data that is accessed by processes or tasks T (T1,T2,T3),  as migrated by the operating system from one processor to the other.
+... and I will first discuss the case of coherency for data that is accessed by processes or tasks T (T1,T2,T3),  as migrated by the operating system from one processor to the other.
 
 ==  coherent  processors ==
 
@@ -117,10 +131,10 @@ migrated in middle
    ...
    T on P2: CMO.EA.L1 a +  * (N-1) * clSize
 
- if it were just the above operations, there would be a problem.  .a line such as   A + j * clSize, k <= j < = N-1,  might have been dirtied on P1 but not flushed, because the corresponding CBO is performed on P2.  Similarly for stale data on P2.
+if it were just the above operations, there would be a problem.  .a line such as   A + j * clSize, k <= j < = N-1,  might have been dirtied on P1 but not flushed, because the corresponding CBO is performed on P2.  Similarly for stale data on P2.
 
 
- but now let's  show the effect of the cache flushing  that the runtime must do to migrate a process/task T in a non-coherent system
+but now let's  show the effect of the cache flushing  that the runtime must do to migrate a process/task T in a non-coherent system
 
    T on P1: CMO.EA.L1=$1
    T on P1: CMO.EA.L1=$1 + 1 * clSize
@@ -133,7 +147,7 @@ migrated in middle
    ...
    T on P2: CMO.EA.L1=$2 + 2 * (N-1) * clSize
 
- this solves the problem.  the runtime  flushes performed for process migration make things correct.   actually, there is redundant work being done here, but were not trying to optimize out away. This is what will happen.
+this solves the problem.  the runtime  flushes performed for process migration make things correct.   actually, there is redundant work being done here, but were not trying to optimize out away. This is what will happen.
 
 QED
 
@@ -147,7 +161,7 @@ QED
 There was less FUD about multiple related by address cache operations then there was about whole cacche operations.
 
 So let us consider a similar example of multiple  cache block operations by index(set/way),
-that effect a whole ccache flush, CMO.ALL
+that effect a whole cache flush, CMO.ALL
 
    CMO.ALL
    ==
@@ -175,9 +189,9 @@ because that was the case that inspired so much FUD. I will attempt to show it h
    T on P2: ...
    T on P2: CMO.IX.L1 A + 2 * (N-1) * clSize
 
- once again, if nothing is done during the migration on such a non-coherent system, problems will occur.
+once again, if nothing is done during the migration on such a non-coherent system, problems will occur.
 
- but, once again, let us consider what the runtime must do when it migrates  task T from P1 to P2
+but, once again, let us consider what the runtime must do when it migrates  task T from P1 to P2
 
    T on P1/P2: CMO.ALL
    ==
@@ -215,4 +229,4 @@ TBD:  similar arguments show that process migration is not a problem for non-coh
 TBD:  but I am in a race to a meeting that will probably discuss such issues, so I need to and this for now, 
 and hope to have the time to complete it later
 
- I might also hope that this convinces the doubters, but I doubt that.
+I might also hope that this convinces the doubters, but I doubt that.
