@@ -3,12 +3,12 @@ __TOC__
 == no need for FUD with respect to process migration or CMO.ALL semantics ==
 
 
-==  TBD: quick and dirty wiki page ==
+===  TBD: quick and dirty wiki page ===
 
 This wiki page is going to be prepared quick and dirty. I will not have time to elaborate the discussion in as much detail as many of the audience members will require. For now, I just wish to get it down as quickly as possible,  before I forget, and in the hopes that this brief description will be sufficient.
 
-===  TBD: fix heading levels ===
-===  TBD: fix Pseudocode examples ===
+====  TBD: fix heading levels ====
+====  TBD: fix Pseudocode examples ====
 I have made some errors in some of  the pseudocode examples,
 e.g. by forgetting the base address and some CMOs,
 and also by cut-and-paste  errors such as
@@ -20,7 +20,7 @@ It might be smarter not to post the examples  until everything is fixed, but I w
 
 Even if I were posting this on my "Art of Computer Architecture" wiki,  which I eventually will,  such errors are bound to occur. 
 
-== No Need for FUD about block cache operations, whether by address of whole cache ==
+=== No Need for FUD about Process miigration, whether by address of whole cache ===
 
 There has been a lot of unnecessary  FUD about process migration in the middle of a string of related CBOs.  without loss of generality I want to call that a multi-block CBO or a multi-block CMO. I.e. a cache flush that involves multiple cache lines.
 
@@ -33,7 +33,7 @@ Going up a level, that's the whole point: almost exactly the same considerations
 
 BRIEFLY:  there is no problem in a coherent system.  in an incoherent system, if the OS supports process migration, it already has to do the right thing.
 
-== No need for FUD about semantics of CMO.ALL ==
+=== No need for FUD about semantics of CMO.ALL ===
 
 There has also been FUD about the semantics of CMO.ALL  whole cache operations.
 not as much as there has been about process migration, but nevertheless some, sufficient to cause panic.
@@ -44,32 +44,32 @@ See [[Semantics of Whole Cache Flushes CMO.ALL]]'s discussion of meaning in the 
 What for the hell of it I will create a forwarding page for [[Semantics of Whole Cache Flushes CMO.ALL with Process Migration]]'
 
 
-= SW managed process migration - Example: processors sharing L2$ =
+== SW managed process migration - Example: processors sharing L2$ ==
 
 I will start off by discussing processors, P1, P2, P3...,  each with  tightly coupled L1$ (P1,$1), (P2,$2), ...  and a shared L2$ ($$)
 
 
-= Process Migration =
+=== Process Migration ===
 
 ... and I will first discuss the case of coherency for data that is accessed by processes or tasks T (T1,T2,T3),  as migrated by the operating system from one processor to the other.
 
-==  coherent  processors ==
+===  coherent  processors ===
 
 First, it should be obvious that there is no problem if all of the processors and their associated L1 caches  are consistent with each other. In fact, that was historically  one of the original reason to introduce cache coherence -  enabling task migration between processors without expensive cache flushes.
 
-==  non-coherent  processors  ==
+===  non-coherent  processors  ===
 
-Now let's consider the case where the processors and their associated L1 caches are no consistent.  when a  process or task  T is migrated from P1 to P2, 
+Now let's consider the case where the processors and their associated L1 caches are not consistent.  when a  process or task  T is migrated from P1 to P2,  the runtime or operating system for such does:
 
-*P1 flush dirty*: CLEAN: any dirty data  in P1's  L1 cache $1  must be flushed to the shared  L2
-*P2 flush stale*: any stale data in P2's L1 cache $2  must be similarly flushed (invalidated) (there should be no dirty data in $2  that is used by T).
+*P1 flush dirty*: CLEAN: any dirty data  in P1's  L1 cache must be flushed to the shared  L2
+*P2 flush stale*: any stale data in P2's L1 cache must be similarly flushed (invalidated) (there should be no dirty data in $2  that is used by T).
 
 The first operation corresponds to the CMO.FLUSH or CMO.CLEAN operation  the CMO TG has been discussing.
 
 The second operation responds to CMO.INVALIDATE  on a writethrough cache,  but I am reluctant to say that because on a writeback cache it is dangerous.
 More precisely, it corresponds to the operation " invalidate clean line, leave dirty lines alone",  which I have proposed -  but which is unlikely to be considered by the CMO TG in part because  unnecessary FUD such as this  is consuming all our brains.  the second operation can be implemented by CMO.FLUSH -  but as noted elsewhere, that's a little bit of overkill.  still, on a present system, it is CMO.FLUSH  in general, and CMO.INVALIDATE  for writethrough caches or where the operating system has special knowledge.
 
-==  optimizing by combining  dirty flushed and stale invalidate ==
+====  optimizing by combining  dirty flushed and stale invalidate ====
 
 Some runtimes may optimize by combining the flesh of the stale data with the flesh of the dirty data,  i.e. performing only one scan of the P1 L2 cache, 
 and assuming there is no stale data on P2. 
@@ -78,14 +78,20 @@ This works, so long as there can be no speculative execution or prefetching  tha
 * worked in the 1980s  on nearly all machine 
 * works now on simple machines that don't do  speculative cache misses or prefetching
 * but does NOT work on a processor that has aggressive speculation with noncausal cacheability. 
+** e.g. I.e. the Intel speculation model  
 
-I.e. the Intel speculation model.   
+AFAICT,  and as Andrew Waterman  explains, the RISC-V speculation model is also noncausal cacheability,  
+with the restriction that you can only  cache a location if the code executing has permission.  
+Which  constrains prefetchers (some,  but not all -  the usual restriction of not prefetching across work page boundaries is  usually sufficient).   
+But if system calls can be performed on behalf of process/task T2,  
+and if the runtime or operating system can  prefetches or speculatively access  data 
+that T requires even when executing on behalf of process/task T2, the point is moot.  
+The  invalidation of stale data  on P2 before T starts running is still required.
 
-AFAICT the RISC-V speculation model is noncausal cacheability,  with the restriction that you can only  cache a location if the code executing has permission.  Which  constrains prefetchers (some,  but not all -  the usual restriction of not prefetching across work page boundaries is  usually sufficient).   but if system calls can be performed on behalf of process/task T2,  and if the runtime or operating system can  prefetches or speculatively access  data that T requires even when executing on behalf of process/task T2, the point is moot.  Thhe  invalidation of stale data  on P2 before T starts running is still required.
+Without loss of generality I will assume that the dirty flush and clean validate are done as above. 
+If the  runtime and implementation are such that they can fuse the dirty flush and clean and validate, similar arguments apply.
 
-Without loss of generality I will assume that the dirty flush and clean validate are done as above. If the  runtime and implementation are such that they can fuse the dirty flush and clean and validate, similar arguments apply.
-
-=  multiple cache block operations by address, CMO.AR =
+===  multiple cache block operations by address, CMO.AR ===
 
 So let's consider a sequence of cache  operations on multiple blocks,  operating on P1's L1 cache
 
@@ -97,7 +103,7 @@ So let's consider a sequence of cache  operations on multiple blocks,  operating
 
 What happens if there is a process migration in the middle of the sequence?
 
-==  consistent:  no problem ==
+====  consistent:  no problem ====
 Again, I hope is obvious  that there is no data consistency problem if the task T that is performing the sequence is migrated from P1 to P2 in the middle of it.
 
 Even though that makes it effectively
@@ -113,7 +119,7 @@ Because the  processors'  L1 caches are coherent,  the  migrated task T  on P2 w
 
 There is some lossage about the performance tuning aspects, but at least the data values will be consistent\
 
-==  non-coherent:  no problem... ==
+====  non-coherent:  no problem... ====
 May be somewhat less obvious.
 
 same sequence
@@ -134,10 +140,10 @@ migrated in middle
    ...
    T on P2: CMO.EA.L1 a +  * (N-1) * clSize
 
-if it were just the above operations, there would be a problem.  .a line such as   A + j * clSize, k <= j < = N-1,  might have been dirtied on P1 but not flushed, because the corresponding CBO is performed on P2.  Similarly for stale data on P2.
+if it were just the above operations, there would be a problem. 
+A line such as   A + j * clSize, k <= j < = N-1,  might have been dirtied on P1 but not flushed, because the corresponding CBO is performed on P2.  Similarly for stale data on P2.
 
-
-but now let's  show the effect of the cache flushing  that the runtime must do to migrate a process/task T in a non-coherent system
+But now let's  show the effect of the cache flushing  that the runtime must do to migrate a process/task T in a non-coherent system
 
    T on P1: CMO.EA.L1=$1
    T on P1: CMO.EA.L1=$1 + 1 * clSize
@@ -155,11 +161,7 @@ this solves the problem.  the runtime  flushes performed for process migration m
 QED
 
 
-
-
-
-
-= multiple cache block operations by cache index: CMO.ALL by multiple CBO.IX =
+=== multiple cache block operations by cache index: CMO.ALL by multiple CBO.IX ===
 
 There was less FUD about multiple related by address cache operations then there was about whole cacche operations.
 
@@ -176,7 +178,7 @@ that effect a whole cache flush, CMO.ALL
 
 I prefer to define the semantics of   CMO.ALL  as being equivalent to such a sequence of by index operations.
 
-== Non-Coherent: no problem... ==
+==== Non-Coherent: no problem... ====
 
 It is obviously  that there is no problem with such CMO.ALL /  multiple CMO.IX  operations in a non-coherent system,
 because that was the case that inspired so much FUD. I will attempt to show it here,  using much the same arguments as above.
@@ -223,7 +225,7 @@ If T's CMO.ALL was  INVALIDATE/DISCARD...  OK, that poses issues not solved by t
 
 QED...
 
-= TBD: non-coherent I/O: no problem...  =
+== TBD: non-coherent I/O: no problem...  ==
 
 TBD:  similar arguments show that process migration is not a problem for non-coherent I/O.
 *  neither when the I/O is non-coherent with the processors, but the processors are  coherent with  each other
