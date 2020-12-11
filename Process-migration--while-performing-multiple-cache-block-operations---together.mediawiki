@@ -95,11 +95,11 @@ If the  runtime and implementation are such that they can fuse the dirty flush a
 
 So let's consider a sequence of cache  operations on multiple blocks,  operating on P1's L1 cache
 
-   CMO.EA.L1
-   CMO.EA.L1 + 1 * clSize
-   CMO.EA.L1 + 2 * clSize
+   CMO.EA.L1 A
+   CMO.EA.L1 A + 1 * clSize
+   CMO.EA.L1 A + 2 * clSize
    ...
-   CMO.EA.L1 + 2 * (N-1) * clSize
+   CMO.EA.L1 A + (N-1) * clSize
 
 What happens if there is a process migration in the middle of the sequence?
 
@@ -107,17 +107,17 @@ What happens if there is a process migration in the middle of the sequence?
 Again, I hope is obvious  that there is no data consistency problem if the task T that is performing the sequence is migrated from P1 to P2 in the middle of it.
 
 Even though that makes it effectively
-   T on P1: CMO.EA.L1
-   T on P1: CMO.EA.L1 + 1 * clSize
-   T on P1: CMO.EA.L1 + k * clSize
+   T on P1: CMO.EA.L1 A
+   T on P1: CMO.EA.L1 A + 1 * clSize
+   T on P1: CMO.EA.L1 A + k * clSize
    ..  migration happens ..
-   T on P2: CMO.EA.L1= + k * clSize
+   T on P2: CMO.EA.L1 A + (k+1) * clSize
    ...
-   T on P1: CMO.EA.L1 + 2 * (N-1) * clSize
+   T on P1: CMO.EA.L1 A + (N-1) * clSize
 
 Because the  processors'  L1 caches are coherent,  the  migrated task T  on P2 will see the same data values as on P1.
 
-There is some lossage about the performance tuning aspects, but at least the data values will be consistent\
+There is some lossage about the performance tuning aspects, but at least the data values will be consistent.
 
 ====  non-coherent:  no problem... ====
 May be somewhat less obvious.
@@ -136,34 +136,44 @@ migrated in middle
    ...
    T on P1: CMO.EA.L1 A + k * clSize
    ..  migration happens ..
-   T on P2: CMO.EA.L1 + k * clSize
+   T on P2: CMO.EA.L1 A + (k+1) * clSize
    ...
-   T on P2: CMO.EA.L1 a +  * (N-1) * clSize
+   T on P2: CMO.EA.L1 A + (N-1) * clSize
 
-if it were just the above operations, there would be a problem. 
-A line such as   A + j * clSize, k <= j < = N-1,  might have been dirtied on P1 but not flushed, because the corresponding CBO is performed on P2.  Similarly for stale data on P2.
+If it were just the above operations, there would be a problem. 
+A line such as   A + j * clSize, k <= j < = N-1,  might have been dirtied on P1 but not flushed, because the corresponding CBO is performed on P2.  Similarly for clean stale data on P2.
 
 But now let's  show the effect of the cache flushing  that the runtime must do to migrate a process/task T in a non-coherent system
 
-   T on P1: CMO.EA.L1=$1
-   T on P1: CMO.EA.L1=$1 + 1 * clSize
-   T on P1 CMO.EA.L1=$1 + k * clSize
+   T on P1: CMO.EA.L1 A
+   T on P1: CMO.EA.L1 A + 1 * clSize
+   T on P1: ...
+   T on P1 CMO.EA.L1= A + k * clSize
    ... migration starts ...
      Runtime on P1: CMO.FLUSH dirty data (all, or that T may have touched)
      Runtime on P1: flush stale data data (all, or that T may have touched/access)
    ..  migration done, T starts on P2 ...
-   T on P2: CMO.EA.L1=$2 + k * clSize
-   ...
-   T on P2: CMO.EA.L1=$2 + 2 * (N-1) * clSize
+   T on P2: CMO.EA.L1 A  + (k+1) * clSize
+   T on P2: ...
+   T on P2: CMO.EA.L1 A + (N-1) * clSize
 
-this solves the problem.  the runtime  flushes performed for process migration make things correct.   actually, there is redundant work being done here, but were not trying to optimize out away. This is what will happen.
+this solves the problem.  the runtime  flushes performed for process migration make things correct.   
+There is redundant work being done here, but we are not trying to optimize that away. 
+
+This is what will happen as a natural result of performing such CMO.ALL  operations, defined in terms of sequences of CMO.IX, on a system that can form process migration in the middle  of such a sequence.   If the operating system knows how to migrate processes on a non-coherent processor system, it will handle the CMO.IX  sequences correctly.
 
 QED
+
+==== TBD:  show for all CMO types: FLUSH / CLEAN / INVAL / ... ====
+
+The above follows pretty naturally for  FLUSH and CLEAN.  it also follows pretty naturally for similar safe operations  that are not in the  traditional set.
+
+INVAL,  discarding dirty data, is not safe for the above. But then INVAL is not safe  in any case.   Most systems will not allow INVAL  to user code, and will probably not migrate  the system code that is performing INVAL. Of course, any guest OS system code that is performing INVAL may have issues on a hypervisor that performs guest migration.  Strategies such as mapping INVAL to FLUSH  our probably acceptable, if the runtime cannot make guarantees.
 
 
 === multiple cache block operations by cache index: CMO.ALL by multiple CBO.IX ===
 
-There was less FUD about multiple related by address cache operations then there was about whole cacche operations.
+There was less FUD about multiple related by address cache operations then there was about whole cache operations.
 
 So let us consider a similar example of multiple  cache block operations by index(set/way),
 that effect a whole cache flush, CMO.ALL
@@ -177,13 +187,14 @@ that effect a whole cache flush, CMO.ALL
    CMO.IX.L1 A + 2 * (N-1) * clSize
 
 I prefer to define the semantics of   CMO.ALL  as being equivalent to such a sequence of by index operations.
+See [[Semantics of Whole Cache Flushes CMO.ALL]].
 
 ==== Non-Coherent: no problem... ====
 
-It is obviously  that there is no problem with such CMO.ALL /  multiple CMO.IX  operations in a non-coherent system,
+It is  obviously not obvious that there is no problem with such CMO.ALL /  multiple CMO.IX  operations in a non-coherent system,
 because that was the case that inspired so much FUD. I will attempt to show it here,  using much the same arguments as above.
 
-   T on P1/P2: CMO.ALL
+   T on P1/P2: CMO.ALL.L1
    ==
    T on P1: CMO.IX.L1 A
    T on P1: CMO.IX.L1 A + 1 * clSize
@@ -192,13 +203,13 @@ because that was the case that inspired so much FUD. I will attempt to show it h
    ... T  is migrated from P1 to P2 ...
    T on P2: CMO.IX.L1 A + (k+1) * clSize
    T on P2: ...
-   T on P2: CMO.IX.L1 A + 2 * (N-1) * clSize
+   T on P2: CMO.IX.L1 A + (N-1) * clSize
 
 once again, if nothing is done during the migration on such a non-coherent system, problems will occur.
 
 but, once again, let us consider what the runtime must do when it migrates  task T from P1 to P2
 
-   T on P1/P2: CMO.ALL
+   T on P1/P2: CMO.ALL.L1
    ==
    T on P1: CMO.IX.L1 A
    T on P1: CMO.IX.L1 A + 1 * clSize
@@ -206,11 +217,11 @@ but, once again, let us consider what the runtime must do when it migrates  task
    T on P1: CMO.IX.L1 A + k * clSize
    ... migration starts ...
      Runtime on P1: dirty flush: CMO.FLUSH dirty data (all, or that T may have touched)
-     Runtime on P2: invalidate stale: f (all, or that T may have touched/access)
+     Runtime on P2: invalidate stale:  (all, or that T may have touched/access)
    ..  migration done, T starts on P2 ...
    T on P2: CMO.IX.L1 A + (k+1) * clSize
    T on P2: ...
-   T on P2: CMO.IX.L1 A + 2 * (N-1) * clSize
+   T on P2: CMO.IX.L1 A + (N-1) * clSize
 
 Once again, this fixes the problem.  redundant work may have been performed, but data value consistency is maintained
 
