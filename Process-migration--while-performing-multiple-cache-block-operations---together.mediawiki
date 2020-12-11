@@ -44,7 +44,7 @@ See [[Semantics of Whole Cache Flushes CMO.ALL]]'s discussion of meaning in the 
 What for the hell of it I will create a forwarding page for [[Semantics of Whole Cache Flushes CMO.ALL with Process Migration]]'
 
 
-== SW managed process migration - Example: processors sharing L2$ ==
+== SW Managed Consistency of Non-HW-Consistent Processor Caches ==
 
 I will start off by discussing processors, P1, P2, P3...,  each with  tightly coupled L1$ (P1,$1), (P2,$2), ...  and a shared L2$ ($$)
 
