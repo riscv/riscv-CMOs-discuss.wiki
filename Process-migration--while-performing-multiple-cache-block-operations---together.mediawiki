@@ -53,6 +53,8 @@ I will start off by discussing processors, P1, P2, P3...,  each with  tightly co
 
 ... and I will first discuss the case of coherency for data that is accessed by processes or tasks T (T1,T2,T3),  as migrated by the operating system from one processor to the other.
 
+(see [[convenient short names for examples]])
+
 ====  coherent  processors ====
 
 First, it should be obvious that there is no problem if all of the processors and their associated L1 caches  are consistent with each other. In fact, that was historically  one of the original reason to introduce cache coherence -  enabling task migration between processors without expensive cache flushes.
