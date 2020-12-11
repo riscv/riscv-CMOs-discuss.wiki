@@ -109,10 +109,11 @@ Again, I hope is obvious  that there is no data consistency problem if the task 
 Even though that makes it effectively
    T on P1: CMO.EA.L1 A
    T on P1: CMO.EA.L1 A + 1 * clSize
+   T on P1: ...
    T on P1: CMO.EA.L1 A + k * clSize
    ..  migration happens ..
    T on P2: CMO.EA.L1 A + (k+1) * clSize
-   ...
+   T on P2: ..
    T on P1: CMO.EA.L1 A + (N-1) * clSize
 
 Because the  processors'  L1 caches are coherent,  the  migrated task T  on P2 will see the same data values as on P1.
@@ -133,11 +134,11 @@ same sequence
 migrated in middle
    T on P1: CMO.EA.L1 A 
    T on P1: CMO.EA.L1 A + 1 * clSize
-   ...
+   T on P1: ...
    T on P1: CMO.EA.L1 A + k * clSize
    ..  migration happens ..
    T on P2: CMO.EA.L1 A + (k+1) * clSize
-   ...
+   T on P2: ...
    T on P2: CMO.EA.L1 A + (N-1) * clSize
 
 If it were just the above operations, there would be a problem. 
