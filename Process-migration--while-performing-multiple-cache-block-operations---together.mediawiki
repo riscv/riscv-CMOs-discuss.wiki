@@ -250,6 +250,7 @@ I might also hope that this convinces the doubters, but I doubt that.
 
 = Observations =
 
+== Process migration  don't just happen, they are performed ==
 Part of the misunderstanding that may have caused this FUD, 
 apart from  lack of familiarity with  non-coherent systems,
  is the terminology:
@@ -267,9 +268,41 @@ E.g.  by hardware thread schedulers? ...  the same sort of flushes must be done.
 
 Arguably closer to having spontaneous  process/task/thread migration  is the case of user level scheduling: user level processes/threads  take work off and put suspended work back onto task queue.  this is often done in order to avoid OS overhead.  E.g. classic pthreads -  multiple user level threads that are  effectively time sliced, M user threads onto K  OS managed threads,  within the same process.
 
-AFAIK most such task queue  implementations and others of that ilk, such as Cilk
+I have tried to  allow for this by saying "runtime" or "runtime/OS"  in the discussions above.  Not all past schedulers are OS level.
+
+AFAIK most such  user level thread or task queue  implementations and others of that ilk, such as Cilk
 have been implemented on cache coherent system, or on systems that don't have caches at all.
 
 But if implemented  so that tasks migrate between  executor threads on different processors that are not at coherent, then the  task queue management software must perform the  necessary cache flushes.
 
 If anything,  such user level scheduling and migration is an argument or user level cache flush operations. In particular, user level whole cache flushes CMO.ALL = n * CMO.IX,  since the whole point of user level scheduling and task cues is to avoid OS overhead.
+
+==  sometimes process migration doesn't matter ==
+
+===  not all systems do process migration ===
+
+General-purpose Linux systems  on symmetric multiprocessing hardware  usually do process migration, so we reassured ourselves about issues such as the above. 
+
+But even if the statements above about process migration were not valid,  I contend that should not be enough to kill CMO.ALL and CMO.IX  types of operations.
+
+Many  systems are not general-purpose Linux systems.  Many systems do not do process migration. 
+This is particularly common in embedded systems and HPC systems. 
+Many such systems use non-Linux OSs,  RTOSes.
+Some subsystems actually use Linux code,  although possibly forked from the main distributions.
+Particular systems may disable process migration,  
+or  provide [[strong processor affinity]]  rather than the namby-pamby version available on many general-purpose Linux flavors.
+
+===  some systems have  passes that can be instantaneously flushed, like  writethrough ===
+
+Some systems have writethrough caches. Some  writethrough caches can be instantaneously flushed,  implying that process migration cannot occur in the middle of a CMO.ALL.
+
+(Indeed,  this is a good argument for having a CMO.ALL operation independent of CMO.IX.)
+
+I will note, however, that the fact that such instantaneous cache flushes  or invalidations  are atomic with respect to migration
+does not  all the more fundamental problem that, when such a process is migrated, stale clean data on the  target processor must be prevented.
+
+coherent writethrough caches have no problem.  
+
+non-coherent  writethrough caches  are  no problem. However, instead of needing to flush dirty data on  processor P1  being migrated from -  there is no dirty data flush on a writethrough cache, except for pending writethroughs - they only need to invalidate [[stale clean]] data.
+
+Therefore, process migration even on a non-coherent cache that can be instantaneously flushed requires the flush, a.k.a. invalidate sale clean, to be performed by the code that  is migrating the process/task.
