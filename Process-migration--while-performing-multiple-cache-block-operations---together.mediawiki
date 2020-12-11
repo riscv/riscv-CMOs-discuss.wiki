@@ -247,3 +247,29 @@ TBD:  but I am in a race to a meeting that will probably discuss such issues, so
 and hope to have the time to complete it later
 
 I might also hope that this convinces the doubters, but I doubt that.
+
+= Observations =
+
+Part of the misunderstanding that may have caused this FUD, 
+apart from  lack of familiarity with  non-coherent systems,
+ is the terminology:
+
+"process T migration happens"  tends to apply that the migration is spontaneous.
+
+It might be better to say "run time migrates process T",
+because that makes clear that there is another party, the run time, that is executing code in order to accomplish the migration.
+
+Q:  process migration ever be truly spontaneous?  performed without OS/runtime intervention ?
+
+Maybe:  if it is migrating between non-coherent processors, the same sort of flushes me must be done.
+
+E.g.  by hardware thread schedulers? ...  the same sort of flushes must be done.   
+
+Arguably closer to having spontaneous  process/task/thread migration  is the case of user level scheduling: user level processes/threads  take work off and put suspended work back onto task queue.  this is often done in order to avoid OS overhead.  E.g. classic pthreads -  multiple user level threads that are  effectively time sliced, M user threads onto K  OS managed threads,  within the same process.
+
+AFAIK most such task queue  implementations and others of that ilk, such as Cilk
+have been implemented on cache coherent system, or on systems that don't have caches at all.
+
+But if implemented  so that tasks migrate between  executor threads on different processors that are not at coherent, then the  task queue management software must perform the  necessary cache flushes.
+
+If anything,  such user level scheduling and migration is an argument or user level cache flush operations. In particular, user level whole cache flushes CMO.ALL = n * CMO.IX,  since the whole point of user level scheduling and task cues is to avoid OS overhead.
