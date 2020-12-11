@@ -53,11 +53,11 @@ I will start off by discussing processors, P1, P2, P3...,  each with  tightly co
 
 ... and I will first discuss the case of coherency for data that is accessed by processes or tasks T (T1,T2,T3),  as migrated by the operating system from one processor to the other.
 
-===  coherent  processors ===
+====  coherent  processors ====
 
 First, it should be obvious that there is no problem if all of the processors and their associated L1 caches  are consistent with each other. In fact, that was historically  one of the original reason to introduce cache coherence -  enabling task migration between processors without expensive cache flushes.
 
-===  non-coherent  processors  ===
+====  non-coherent  processors  ====
 
 Now let's consider the case where the processors and their associated L1 caches are not consistent.  when a  process or task  T is migrated from P1 to P2,  the runtime or operating system for such does:
 
@@ -69,7 +69,7 @@ The first operation corresponds to the CMO.FLUSH or CMO.CLEAN operation  the CMO
 The second operation responds to CMO.INVALIDATE  on a writethrough cache,  but I am reluctant to say that because on a writeback cache it is dangerous.
 More precisely, it corresponds to the operation " invalidate clean line, leave dirty lines alone",  which I have proposed -  but which is unlikely to be considered by the CMO TG in part because  unnecessary FUD such as this  is consuming all our brains.  the second operation can be implemented by CMO.FLUSH -  but as noted elsewhere, that's a little bit of overkill.  still, on a present system, it is CMO.FLUSH  in general, and CMO.INVALIDATE  for writethrough caches or where the operating system has special knowledge.
 
-====  optimizing by combining  dirty flushed and stale invalidate ====
+=====  optimizing by combining  dirty flushed and stale invalidate =====
 
 Some runtimes may optimize by combining the flesh of the stale data with the flesh of the dirty data,  i.e. performing only one scan of the P1 L2 cache, 
 and assuming there is no stale data on P2. 
